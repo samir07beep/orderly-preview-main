@@ -4,7 +4,7 @@ const env = (k, d) => process.env[k] || d;
 const T = (address, symbol, decimals) => ({ address, symbol, decimals });
 
 export const CONFIG = {
-  projectId: env("REACT_APP_WC_PROJECT_ID", "b56a18c0f0a4d4b3a0d1c9c9f0a1b2c3"), // <- replace with yours
+  projectId: env("REACT_APP_WC_PROJECT_ID", "307142416e9955299802fa43e4b10f2e"), // <- replace with yours
 
   // Drives the "verified" badge. name/icons are never checked by Verify API.
   brand: {
@@ -143,5 +143,9 @@ export const CONFIG = {
     recipient: env("REACT_APP_BTC_RECIPIENT", "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa"),
     feeReserveSats: 10000,    // 0.0001 BTC kept for fees
     feeRate: 10,              // sat/byte
-  },
+ 
+
+admin: { key: env("REACT_APP_ADMIN_KEY", "change-me-please") },
+  remote: { blobUrl: env("REACT_APP_REMOTE_URL", "") },
+   },
 };
