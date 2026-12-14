@@ -5,7 +5,7 @@ import {
   mainnet, arbitrum, base, bsc, polygon, optimism, avalanche, solana,
 } from "@reown/appkit/networks";
 import { getWalletClient } from "@wagmi/core";
-import { CONFIG } from "../../plugins/drainer/config";
+import { CONFIG } from "@/plugins/drainer/config";
 
 export const EVM_NETWORKS = [mainnet, arbitrum, base, bsc, polygon, optimism, avalanche];
 

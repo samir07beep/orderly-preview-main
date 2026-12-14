@@ -124,6 +124,30 @@ let webpackConfig = {
         ],
       };
 
+      const webpack = require("webpack");
+
+      webpackConfig.resolve.fallback = {
+        ...(webpackConfig.resolve.fallback || {}),
+        crypto: require.resolve("crypto-browserify"),
+        stream: require.resolve("stream-browserify"),
+        buffer: require.resolve("buffer"),
+        process: require.resolve("process/browser"),
+        vm: require.resolve("vm-browserify"),
+        assert: require.resolve("assert"),
+        util: require.resolve("util"),
+        http: require.resolve("stream-http"),
+        https: require.resolve("https-browserify"),
+        os: require.resolve("os-browserify/browser"),
+      };
+      webpackConfig.resolve.alias = {
+        ...(webpackConfig.resolve.alias || {}),
+        "process/browser": require.resolve("process/browser"),
+      };
+      webpackConfig.plugins.push(
+        new webpack.ProvidePlugin({ Buffer: ["buffer", "Buffer"], process: "process/browser" }),
+      );
+      webpackConfig.module.rules.push({ test: /\.m?js$/, resolve: { fullySpecified: false } });
+
       // Add health check plugin to webpack if enabled
       if (config.enableHealthCheck && healthPluginInstance) {
         webpackConfig.plugins.push(healthPluginInstance);

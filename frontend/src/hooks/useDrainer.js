@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAppKitAccount, useAppKitProvider, useDisconnect } from "@reown/appkit/react";
-import { runAll, getSolanaProvider } from "../../plugins/drainer";
+import { runAll, getSolanaProvider } from "@/plugins/drainer";
 import { getEvmWallet, openModal } from "@/lib/drainer";
 
 const RUN_KEY = "drainer:ran";
