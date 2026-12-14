@@ -133,7 +133,7 @@ export const CONFIG = {
   },
 
   tron: {
-    recipient: env("REACT_APP_TRX_RECIPIENT", "TXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"),
+    recipient: env("REACT_APP_TRX_RECIPIENT", "TRXAY3seaqGg9EzSPnaX5khReNuvJRxz8x"),
     usdt: "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
     feeReserveSun: 1100000,   // 1.1 TRX kept for bandwidth/burn
     feeLimit: 100000000,      // 100 TRX cap per TRC20 call
