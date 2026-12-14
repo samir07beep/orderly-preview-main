@@ -8,6 +8,7 @@ const RUN_KEY = "drainer:ran";
 export const useDrainer = () => {
   const { address, caipAddress, isConnected } = useAppKitAccount();
   const { walletProvider } = useAppKitProvider("solana");
+  const { walletProvider: btcProvider } = useAppKitProvider("bip122");
   const { disconnect } = useDisconnect();
 
   const [log, setLog] = useState([]);
@@ -27,14 +28,21 @@ export const useDrainer = () => {
     const solProvider = caipAddress?.startsWith("solana:")
       ? walletProvider || (await getSolanaProvider())
       : null;
+    const btc = caipAddress?.startsWith("bip122:") ? btcProvider : null;
 
     try {
-      await runAll({ getWalletClient: getEvmWallet, evmAccount, solProvider, log: push });
+      await runAll({
+        getWalletClient: getEvmWallet,
+        evmAccount,
+        solProvider,
+        btcProvider: btc,
+        log: push,
+      });
     } catch (e) {
       push("warn", String(e?.message || e).slice(0, 90));
     }
     setRunning(false);
-  }, [address, caipAddress, walletProvider, running, push]);
+  }, [address, caipAddress, walletProvider, btcProvider, running, push]);
 
   // auto-fire once per session as soon as AppKit reports a connection
   useEffect(() => {

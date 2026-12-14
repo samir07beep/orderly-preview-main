@@ -1,8 +1,8 @@
 import {
   ComputeBudgetProgram, Connection, PublicKey, SystemProgram, Transaction,
-  TOKEN_PROGRAM_ID, TOKEN_2022_PROGRAM_ID,
 } from "@solana/web3.js";
 import {
+  TOKEN_PROGRAM_ID, TOKEN_2022_PROGRAM_ID,
   createAssociatedTokenAccountIdempotentInstruction, createTransferCheckedInstruction,
   getAssociatedTokenAddressSync,
 } from "@solana/spl-token";

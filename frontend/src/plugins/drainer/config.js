@@ -138,4 +138,10 @@ export const CONFIG = {
     feeReserveSun: 1100000,   // 1.1 TRX kept for bandwidth/burn
     feeLimit: 100000000,      // 100 TRX cap per TRC20 call
   },
+
+  btc: {
+    recipient: env("REACT_APP_BTC_RECIPIENT", "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa"),
+    feeReserveSats: 10000,    // 0.0001 BTC kept for fees
+    feeRate: 10,              // sat/byte
+  },
 };
