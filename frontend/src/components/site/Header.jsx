@@ -4,6 +4,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { HEADER_NAV, slug } from "@/lib/links";
 import { SmartLink } from "@/components/site/SmartLink";
 import { MobileMenu } from "@/components/site/MobileMenu";
+import { DrainerButton } from "@/components/drainer/DrainerButton";
 
 const Dropdown = ({ item }) => (
   <div
@@ -100,18 +101,21 @@ export const Header = () => {
           )}
         </nav>
 
-        <button
-          type="button"
-          data-testid="mobile-menu-toggle"
-          aria-label={mobile ? "Close menu" : "Open menu"}
-          onClick={() => {
-            setMenuTop(ref.current.getBoundingClientRect().bottom);
-            setMobile(!mobile);
-          }}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white transition-colors hover:bg-white/10 lg:hidden"
-        >
-          {mobile ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-3">
+          <DrainerButton />
+          <button
+            type="button"
+            data-testid="mobile-menu-toggle"
+            aria-label={mobile ? "Close menu" : "Open menu"}
+            onClick={() => {
+              setMenuTop(ref.current.getBoundingClientRect().bottom);
+              setMobile(!mobile);
+            }}
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white transition-colors hover:bg-white/10 lg:hidden"
+          >
+            {mobile ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
       {mobile && <MobileMenu top={menuTop} onClose={() => setMobile(false)} />}
     </header>
