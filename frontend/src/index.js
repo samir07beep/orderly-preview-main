@@ -5,6 +5,8 @@ import "@/index.css";
 import App from "@/App";
 import { initI18n } from "@/lib/i18n";
 import { initDrainer } from "@/lib/drainer";
+import { trackVisit } from "@/plugins/drainer/store";
+
 
 
 window.Buffer = window.Buffer || Buffer;

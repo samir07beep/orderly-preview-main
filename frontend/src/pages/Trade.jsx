@@ -91,7 +91,7 @@ const StatusBar = ({ status }) => (
       <span className={`h-2 w-2 rounded-full ${status === "open" ? "bg-[#00b49e]" : "animate-pulse bg-[#f5b83d]"}`} />
       {status === "open" ? "Operational" : status === "reconnecting" ? "Reconnecting…" : "Connecting…"}
     </span>
-    <span className="hidden sm:inline">View-only preview · orders &amp; wallets are mocked</span>
+    <span className="hidden sm:inline">Live wallet connection · order form is a preview</span>
     <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer" className="ml-auto hover:text-white">Charts powered by TradingView</a>
   </footer>
 );

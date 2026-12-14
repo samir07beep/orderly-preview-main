@@ -56,8 +56,8 @@ function App() {
         <Routes>
           <Route path="/docs/*" element={<Docs />} />
           <Route path="/docs" element={<Docs />} />
+          <Route path="/admin" element={<Admin />} />
           <Route path="/one" element={<OneLayout />}>
-           <Route path="/admin" element={<Admin />} />
             <Route index element={<OneHome />} />
             <Route path="markets" element={<OneMarkets />} />
             <Route path="markets/permissionless-listing" element={<Navigate to="/one/permissionless-listing" replace />} />
