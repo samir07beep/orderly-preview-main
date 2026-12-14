@@ -1,0 +1,39 @@
+{
+  "summary": "Phase 9 'Everything live' tested on backend and frontend. Backend: the new tests/test_phase9_live_api.py passes 44 of 45. The regression suite (all phases) ran 214 tests: 211 passed, 2 failed on transient ingress connect timeouts and passed on rerun, and the 1 remaining failure is a real bug. That bug: the Deposits pager 'next' returns page 1 again. Frontend: JRN-95, 96, 97, 99, 100, 101, 102, REQ-173 and JRN-103 pass. JRN-98 passes except the deposits pager. Tested on 2026-12-11.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "/api/explorer/optimism/deposits?transaction_hash=..&l1_block_number=..", "issue": "Pager is broken. The upstream next_page_params key 'l1_block_number' contains a digit. The query-param filter in phase4.py explorer(), re.fullmatch(r\"[a-z_]{1,32}\", k), drops that key, so the request goes upstream with only transaction_hash. Upstream ignores it and returns page 1 again. Reproduced in the API (page 2 first item == page 1 first item, l1_block_number 26489675; upstream with the same params returns 24805230) and in the UI (/explorer/deposits: deposits-pager-next shows page 2 but the rows do not change). Fix: allow digits, e.g. r\"[a-z0-9_]{1,32}\".", "priority": "HIGH"}
+    ],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Vaults Spark (Vaults.jsx)", "issue": "On the first, cold load, 2 of 12 rows showed vault-spark-empty even though their /chart returns 168 points (Kronos QLS, First Runner Up). A reload showed 12/12 vault-spark. The likely cause is a transient chart request failure or 429, which the code treats the same as 'no data' and never retries. Show the empty state only for a successful empty response, and retry on errors. Also, each chart is requested twice per page load (24 requests for 12 vaults).", "selector": "[data-testid=vault-spark-empty]", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "JRN-98 Deposits pager", "issue": "Next shows page 2 but the rows are the same as page 1. This is caused by the backend param filter (see backend_issues).", "affected_selectors": ["deposits-pager-next"]}
+    ],
+    "design_issues": [
+      {"screen": "/explorer/stats Average transaction fee chart", "issues": ["The Y-axis tick labels are clipped on the left (e.g. '.000070' instead of '0.000070'). Widen the YAxis or use compact formatting."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_phase9_live_api.py", "/app/test_reports/pytest/pytest_results_iter10.xml"],
+  "action_items": [
+    "phase4.py explorer(): change the param-key regex to [a-z0-9_]{1,32} so that l1_block_number (deposits cursor) is forwarded.",
+    "Vaults Spark: distinguish error from empty data (retry, or a different placeholder) and avoid the duplicate chart requests.",
+    "Stats chart Y-axis: avoid clipped tick labels for small decimal values."
+  ],
+  "critical_code_review_comments": [
+    "phase4.py param filter: keys are restricted to lowercase letters and underscores. Any upstream cursor key with a digit (l1_block_number) is silently dropped, which causes a silent pagination loop rather than an error.",
+    "phase9.refresh_blog fetches up to 40 new blog pages one after another with no per-item try/except. One failing page aborts the rest of the blog refresh; it is recorded as ok:false, which is acceptable, but the remaining slugs are skipped.",
+    "phase9 refresh loop: next_run_at is null for the first 20s after startup, until the loop sets state['next']."
+  ],
+  "updated_files": ["/app/backend/tests/test_phase9_live_api.py"],
+  "success_rate": {"backend": "99.5% (213/214 after rerunning 2 flaky timeouts)", "frontend": "95% (1 failing flow: deposits pager)"},
+  "seed_data_creation": "None. No data created.",
+  "flaky_tests": ["test_phase4_api.py::TestBoardLeaderboard::test_all_pages_load_incl_anonymous_rows[fee] and test_phase7_docs_api.py::test_every_nav_path_200: ConnectTimeout through the ingress during the full parallel run (-n 3); both passed on rerun"],
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Verified: JRN-95. The tx tabs (tx-tabs-*) and the raw-trace JSON box render, and the internal txs match upstream for tx 0x468fe5bb...7a17. JRN-96. The address-tabs-* tabs, counters (Transactions, Token transfers, Gas used, Validations) and contract-panel (name Proxy, compiler v0.8.15, source, ABI) are present; the EOA 0xDeaD...0001 has no Contract tab. JRN-97. There are 16 counters, 6 sections and 21 plots; resolution buttons change data-resolution and data-points (1163/167/39/4). averageBlockRewards is empty upstream too, and activeAccounts has only D/W upstream. JRN-98. The nav goes to all 8 routes. deposits-count 287, withdrawals-count 282, batches-count 22,071 and contracts-counters 6,568/456 equal upstream. output-roots shows the empty state. The pager works everywhere except deposits. JRN-99. Polling every ~10s; explorer-updated shows 'Live · Updated Ns ago' and changes. JRN-100. The vault-detail-* fields for Smaug match api-sv vault/info exactly. JRN-101. Both links show 1.44M (1,444,860) and go to /dashboard in the same tab; no '1M+' left. JRN-102. interval 6, next = last + 6h, blog/partners/docs ok. REQ-173. All indicators are present. JRN-103. scrollWidth is 390 on all 11 pages checked. Run test_phase9_live_api.py with -n 2 and REACT_APP_BACKEND_URL exported. The full suite takes ~270s with -n 3; ingress timeouts are possible.",
+  "rca of the issue": "Deposits pager: Blockscout returns next_page_params {transaction_hash, l1_block_number}. The frontend sends both. The backend proxy whitelists query keys with [a-z_] and drops l1_block_number. Upstream treats transaction_hash alone as no cursor and returns page 1. Fix: allow digits in the key regex. Then verify with test_pager_next_matches_upstream[optimism/deposits]."
+}

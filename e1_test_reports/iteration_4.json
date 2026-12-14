@@ -1,0 +1,16 @@
+{"passed":9,"failed":0,"retest_needed":false,"bugs":[],
+"action_items":[
+ {"type":"note","detail":"'Sort by fee' orders by builder revenue (total_broker_fee), not total_fee; this matches what the upstream dex-api returns for sort=fee."},
+ {"type":"note","detail":"For JRN-50 the check went block page -> back to home -> a latest tx -> its from-address, so it did not open a tx from the block page itself (recent blocks often have no txs). The Stealth DEX row (30d, ranks 101-120) was paged through without a crash."}
+],
+"checks":[
+ {"criterion":"JRN-40/41/42/43/44/49 API","name":"test_tscheck_phase4.py","lane":"backend","status":"passed","evidence":"4 passed: leaderboard #1 matches upstream within 1% (total 136), fee/pnl sorted descending, every offset 0..120 returns 200 with items, /board/dex/vanta_exchange returns 200, explorer main-page/blocks height within 30 of upstream"},
+ {"criterion":"JRN-39/48 internal links","name":"p4-internal-links","lane":"browser","status":"passed","evidence":"nav Traders>Live DEXs went to /board and footer Explorer went to /explorer, same tab, only 1 page open"},
+ {"criterion":"JRN-40 board list","name":"p4-board-list-controls","lane":"browser","status":"passed","evidence":"hero text, Total DEXs/Live builders cards shown; row1 name equals upstream brokerName and volume within 2% of the formatted value"},
+ {"criterion":"JRN-41/42/43 board controls","name":"p4-board-list-controls","lane":"browser","status":"passed","evidence":"90d #1 matched upstream; fee #1 matched upstream; pnl sort works; page 2 shows 21-40; paged to 7/7 without a crash"},
+ {"criterion":"JRN-44/45/47 DEX detail + CTA","name":"p4-dex-detail-cta","lane":"browser","status":"passed","evidence":"Launch your DEX has target=_blank; BTSE DEX logo shows initials; Vanta shows banner/logo/description/4 stats; website/x/telegram links have target=_blank"},
+ {"criterion":"JRN-49 explorer home","name":"p4-explorer-home","lane":"browser","status":"passed","evidence":"run via preview URL; 5 stat tiles filled, chart, latest blocks/txs shown; block height within 30 of upstream"},
+ {"criterion":"JRN-50/51/54 explorer navigation","name":"p4-explorer-nav","lane":"browser","status":"passed","evidence":"block detail -> tx detail -> address detail work; searching a tx hash opens /explorer/tx/<hash>; blocks page 2 is older; tokens page 2 first token differs"},
+ {"criterion":"JRN-52/53 explorer errors","name":"p4-explorer-errors","lane":"browser","status":"passed","evidence":"0xdeadbeef shows 'No results found'; bad tx hash shows Not found with a home link"},
+ {"criterion":"JRN-46/55 mobile + regression","name":"p4-mobile-regression","lane":"browser","status":"passed","evidence":"scrollWidth-innerWidth<=1 at 390px on /board, /board/vanta_exchange, /explorer; /, /dashboard, /blog, /partners load"}
+]}

@@ -1,0 +1,30 @@
+{
+  "summary": "Phase 6 (JRN-66..75): backend and UI testing of Vaults, Vault detail, Staking, Marketplace (+detail) and Governance (+proposal), plus the links to them and a Phase 1-5 smoke test. Backend: 140/140 pytest pass, including the new test_phase6_api.py (22 tests). Upstream checks hold: vault TVL matches api-sv overall_info, count 11, 12 rows incl. Orderly OmniVault; total staked matches /v1/staking/overview (97.26M); governance is newest first with #18 at the top; #15 body_html has headings, lists and images; the 404 and 422 cases behave. UI: everything works on desktop. Stats, tables, status pills and search work. The vault chart redraws for TVL/PNL x 24h/7d/30d/all_time (24/168/30/624 points). Deposit, Withdraw, Create, Connect, Stake, Unstake, Claim, Add to my DEX and Vote all open the wallet dialog and show the demo notice, with no success text and no vote recorded. Buy ORDER opens the exchange dialog. The marketplace tag/source/search/empty states work, as do copy install, the external repo link and the not-found page. The governance filters show only the chosen state. Closed #10 shows its body, result bars that match the % scores, and 15 voters. Footer, header dropdowns, the home Vaults card and trade-nav-vaults all go to the internal pages in the same tab. ONE BUG: at 390px, 8 of the 12 /marketplace/:id pages scroll horizontally, including /marketplace/frogly. All other new pages and the Phase 1-5 pages show no overflow at 390.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "MarketplaceDetail (Marketplace.jsx)", "issue": "Page-level horizontal scroll at 390px on 8 of 12 module pages: frogly 425px, fast-place-order 523, swapper-finance 544, orderbook-shimmer 530, near-intents 453, starchild 411, privy-onramp 411, multiscreen 404, order-flow-tape 397. Breaks JRN-75.", "selector": "[data-testid=mp-detail-side] parent <aside>", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Vault detail / Governance list", "issues": ["useApi keeps the previous data while new params load. Right after a click, the vault chart's data-range/data-type already show the new value but still draw the old points. The governance list briefly shows the previous filter's cards. A fetching indicator would help."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_phase6_api.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Fix the mobile overflow on /marketplace/:id. In MarketplaceDetail, change `<aside>` to `<aside className=\"min-w-0\">`, or give the grid `grid-cols-[minmax(0,1fr)]` below lg. This was checked in the browser: setting min-width:0 on the aside brings scrollWidth from 544 to 390."
+  ],
+  "critical_code_review_comments": [
+    "Marketplace.jsx MarketplaceDetail: the grid has no column template on mobile, so the single implicit track takes the aside's min-content width. The `npm i <long name>` row uses truncate, which is nowrap, so it widens the aside even though the span has min-w-0.",
+    "phase6.py proposal(): votes(first:200) cuts off the voters list for proposals with more than 200 votes. The max today is 111. Consider paging, or show 'showing top 200'.",
+    "Governance list 'Leading:' takes the first max score. On approval proposals with ties (#18, where several choices share 100%) it shows an arbitrary choice ('OP').",
+    "Results/vote-choice use key={choice}. Duplicate choice labels would clash; using the index is safer."
+  ],
+  "updated_files": ["/app/backend/tests/test_phase6_api.py"],
+  "success_rate": {"backend": "100% (140/140)", "frontend": "~95% (1 mobile overflow bug on marketplace detail)"},
+  "seed_data_creation": "none (read-only app, no data created)",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Snapshot #15/#16/#17/#14 have 0 votes upstream, so voters are empty there. Use #2 (97 votes) or #10 (15 votes) for voters checks. Only #18 is active (approval type, 15 choices, multi-select works). There are no pending proposals, so gov-filter-pending shows gov-empty. To check 390 overflow on marketplace details, loop over every /api/marketplace/plugins id. Long npmName values cause the overflow.",
+  "rca of the issue": "Marketplace detail overflow: <div class='grid lg:grid-cols-[1fr_320px]'> has no column template below lg. Its implicit auto track is sized from the items' min-content. The aside (not min-w-0) contains a flex row whose truncate span (white-space:nowrap) holds the full npm command, so the aside's min-content becomes the full text width (~400-540px) and the track grows past the 350px container. Fix: min-w-0 on the aside, or minmax(0,1fr) columns."
+}

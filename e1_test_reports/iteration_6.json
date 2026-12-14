@@ -1,0 +1,19 @@
+{"iteration":6,"phase":"6","passed":14,"failed":0,"retest_needed":false,"bugs":[],
+"action_items":[],
+"notes":["/vaults at 390px showed a 7px page-level horizontal overflow while vault rows were still loading (decorative hero glow / pre-load layout); after data loads scrollWidth==390. Improvement, not a bug.","Proposals #16/#17 have 0 votes on Snapshot, so the closed-proposal voters check uses the first closed proposal with votes (#13)."],
+"checks":[
+{"criterion":"JRN-67 vaults list","name":"test_tscheck_phase6.py::test_vaults_overview_matches_upstream","lane":"backend","status":"passed","evidence":"GET /api/vaults/overview 200 tvl 6138438 vs upstream 6138416, count 11==11; OmniVault present"},
+{"criterion":"JRN-68 vault detail","name":"test_tscheck_phase6.py::test_vault_detail_and_chart","lane":"backend","status":"passed","evidence":"GET /api/vaults/{id} 200 description_html; chart 7d/all_time 200"},
+{"criterion":"JRN-69/70 staking","name":"test_tscheck_phase6.py::test_staking_matches_upstream","lane":"backend","status":"passed","evidence":"GET /api/staking 200 total_staked 97260968.82 == upstream"},
+{"criterion":"JRN-71 marketplace","name":"test_tscheck_phase6.py::test_marketplace","lane":"backend","status":"passed","evidence":"GET /api/marketplace/plugins 200, 12 items; detail has readme_html+npmName"},
+{"criterion":"JRN-72/73 governance","name":"test_tscheck_phase6.py::test_governance","lane":"backend","status":"passed","evidence":"GET /api/governance/proposals 200, #18 first, sorted by created desc; closed detail fetched twice OK"},
+{"criterion":"JRN-66 internal links","name":"p6-internal-links","lane":"browser","status":"passed","evidence":"Footer Vaults/Staking/Governance href=/vaults,/staking,/governance no _blank; home vault card /vaults; click -> /governance"},
+{"criterion":"JRN-67 vaults list","name":"p6-vaults-list","lane":"browser","status":"passed","evidence":"TVL $6.14M within 1% of upstream, count 11; OmniVault row TVL+APY"},
+{"criterion":"JRN-68 vault detail","name":"p6-vault-detail","lane":"browser","status":"passed","evidence":"About text shown; range 7d->all_time data-range updated, no chart-error; Deposit opens wallet-dialog, no success"},
+{"criterion":"JRN-69/70 staking","name":"p6-staking","lane":"browser","status":"passed","evidence":"97,260,969 ORDER; VALOR price, treasury, settlement Dec 14, 2026; chart svg; Stake -> wallet-dialog"},
+{"criterion":"JRN-71 marketplace","name":"p6-marketplace","lane":"browser","status":"passed","evidence":"12 cards; detail has README + 'npm i'; no hscroll at 390"},
+{"criterion":"JRN-72/73 governance","name":"p6-governance","lane":"browser","status":"passed","evidence":"#18 top; Closed filter only closed; #13 body, voters, 8 choice % match Snapshot; opened twice OK"},
+{"criterion":"JRN-74 vote mocked","name":"p6-vote-mocked","lane":"browser","status":"passed","evidence":"Active #18 Vote -> wallet-dialog; voters list unchanged, no success"},
+{"criterion":"JRN-75 mobile + regression","name":"p6-mobile-regression","lane":"browser","status":"passed","evidence":"Via preview URL at 390px: vaults, vault detail, staking, marketplace(+detail), governance(+proposal) no hscroll; /, /trade, /board, /explorer load"},
+{"criterion":"JRN-66..75 aggregate","name":"backend-suite-phase6","lane":"backend","status":"passed","evidence":"5 passed in 3.44s"}
+]}

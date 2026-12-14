@@ -1,0 +1,45 @@
+{
+  "summary": "Phase 3 run. Backend: 57 of 57 pytest tests pass across all 3 files, run with xdist (Phase 1, Phase 2 and the existing test_phase3_api.py). Live data checks: /api/campaigns has source 'live' and counts ALL 4 / ORDERLY 0 / BUILDER 4. /api/careers/jobs returns 3 live jobs. All JRN-31 to JRN-38 checks pass in the UI. No header, dropdown, mobile-menu or footer link lands on a Coming soon page. External links all use target=_blank, and unknown routes show PAGE NOT FOUND. Onboarding, Team, FAQ (10 items, single-open, the 'What is Orderly?' answer is correct), Careers, Campaigns (tabs, empty state, search, detail dialog) and Brand (14 downloads with the download attribute, real files, swatch copies the hex) all work. There is no horizontal scroll on the 6 new pages at 390px. Regression of /, /dashboard, /perp-anything, /partners, /blog, /blog/:slug and the newsletter is OK. The main defect is in /brand content: several hosted 'brand assets' are WOO brand files, not Orderly ones.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/campaigns/{slug}", "issue": "Unknown slugs that match [a-z0-9-] are cached as {} in _mem, _locks and Mongo upstream_cache. Each call also triggers an upstream fetch. 'site:/api/public/v1/blogposts/does-not-exist-xyz' and '.../nope-nope' are already in upstream_cache. Anyone can grow the cache and locks without limit and make the backend hit upstream. Fix: don't persist misses (or keep a small negative-cache TTL in memory only), or validate the slug against the cached list first."},
+      {"endpoint": "GET /api/campaigns/{slug}", "issue": "The upstream 'html' is passed through unsanitized and rendered with dangerouslySetInnerHTML in CampaignDialog. This is third-party live content (community builders publish campaigns), so it is a stored-XSS vector if the source is ever compromised. The current content is clean (no script tags or on* attributes). Sanitize it with bleach on the backend or DOMPurify on the frontend."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Brand > Logo: 'Primary Logo'", "issue": "/brand-assets/Primary-Logo.png is the WOO wordmark on WOO blue, not an Orderly logo. Both the preview and the download show the WOO brand.", "selector": "[data-testid='brand-download-primary-logo-png']", "priority": "HIGH"},
+      {"component": "Brand > Logo: 'Website Icon'", "issue": "/brand-assets/Website-Icon.png is the WOO 'W' app icon, not Orderly.", "selector": "[data-testid='brand-download-website-icon-png']", "priority": "HIGH"},
+      {"component": "Brand > 'Logos' pack", "issue": "Logos.zip is labelled 'Core logo files (PNG + SVG)', but it contains only WOO, WOOX, WOOFi and WOOFi Pro folders. The source brand doc still has leftover WOO template content (e.g. 'The WOO logo should always appear...'). These are template leftovers and must not be presented as Orderly assets: remove them or replace them with the real Orderly files.", "selector": "[data-testid='brand-download-logos-zip']", "priority": "HIGH"},
+      {"component": "Brand > 'ORDER Token (SVG)'", "issue": "order-h.svg is a black Orderly wordmark (11 black fills), not an ORDER token mark. Its preview sits on #130e1d, so it is almost invisible (black on near-black). Use a light background and fix the label.", "selector": "[data-testid='brand-download-order-h-svg']", "priority": "MEDIUM"},
+      {"component": "Brand ZIPs", "issue": "All ZIPs include __MACOSX/ and .DS_Store junk entries.", "selector": "a[data-testid^='brand-download-'][href$='.zip']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/campaigns", "issues": ["The page has no <h1>; it starts with a small 'CAMPAIGNS' eyebrow and the search box. Add an h1, even a visually styled one, for accessibility and SEO."]},
+      {"screen": "/careers job dialog and rows", "issues": ["The meta line reads 'Remote · Remote · Full-time' because location and workplace are both 'Remote' upstream. Dedupe the values."]},
+      {"screen": "/onboarding tiers table", "issues": ["The 'Benefits' expander buttons have no aria-expanded. The step collapsibles and FAQ do have it."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_phase3_api.py", "/app/backend/tests/test_phase2_content_api.py", "/app/backend/tests/test_orderly_api.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Replace /brand-assets/Primary-Logo.png and Website-Icon.png with genuine Orderly assets. They are currently WOO brand files.",
+    "Remove or replace Logos.zip, which is a WOO/WOOX/WOOFi pack, or relabel it honestly. It must not be offered as Orderly 'Core logo files'.",
+    "Fix the 'ORDER Token (SVG)' card: correct the label and the asset, and use a light preview background so the black mark is visible.",
+    "Don't persist 404 campaign-detail misses into Mongo upstream_cache. Bound or skip caching for unknown slugs, and clean up the 'does-not-exist-xyz' and 'nope-nope' entries.",
+    "Sanitize campaign html (bleach or DOMPurify) before rendering it with dangerouslySetInnerHTML.",
+    "Optional: add an h1 to /campaigns, dedupe 'Remote · Remote', add aria-expanded to the tier Benefits buttons, and strip __MACOSX/.DS_Store from the ZIPs."
+  ],
+  "critical_code_review_comments": [
+    "phase3.py: cached() is reused well. Upstream failures fall back to Mongo, then to seed, and 'source' is reported correctly. Publisher validation returns 400 and q max_length returns 422.",
+    "phase3.py fetch_jobs parses the Next.js flight payload with a regex on self.__next_f.push. This is fragile to upstream changes, but the seed fallback (jobs.json) covers it.",
+    "Campaign counts are computed before the q filter (intended; the test confirms it). The frontend doesn't show counts on the tabs, so the field is unused."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (57/57)", "frontend": "All JRN-31..38 acceptance checks passed; 3 HIGH content issues on /brand (WOO assets)"},
+  "seed_data_creation": "None. A single newsletter subscriber test_phase3_t1@example.com was created and then deleted by exact email.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Live upstream state on 2026-12-10: 4 BUILDER campaigns, 0 ORDERLY; 3 jobs, all with team 'Orderly Network' and location/workplace 'Remote'; all campaign cta_url values are null, so 'Join campaign' never renders. The brand download testid is brand-download-<file lowercased, non-alphanumerics replaced with '-'>, e.g. brand-download-primary-logo-png. Onboarding testids: onboarding-get-started-button, tiers-basis-vol/stake, tier-benefits-<tier>, and FAQ onboarding-faq-question-N. Header dropdown items only exist in the DOM after hovering nav-<group>. The browser tool mangles f-string screenshot paths, so use literal paths. Run pytest without '-p no:xdist'."
+}

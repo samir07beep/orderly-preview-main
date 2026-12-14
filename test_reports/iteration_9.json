@@ -1,0 +1,32 @@
+{
+  "summary": "Phase 8 (Orderly One /one) tested end to end, backend and frontend. Backend: the new test_phase8_one_api.py passes 15 of 16 tests. The one failure is a minor duplicate-email case-sensitivity bug. The regression suite (Phases 1-7) passed 151 tests; test_staking failed again because upstream returns only 6 days of history (a known data condition). I ran it with -x, so the 1 remaining test after that failure did not run. Frontend: every requested journey passes except one. The onboarding step-01 CTA 'Create Builder profile' links to /one instead of opening wallet-dialog as the review request specifies. Results by journey: JRN-86: header Builders menu, footer, hero Start Building, final CTA and the 'Launch a branded Perp DEX' card all go to /one. JRN-87: every shell testid is present, one-nav-leaderboard links to /board, and at 390px the menu toggle opens one-mobile-nav with 5 items, which closes after navigating. JRN-88: one-markets-total is 145 and the community count is 78, both equal to live upstream; the filters show 145/67/78 rows, with 78 community badges and 0 on standard; rows show 'Builder: <name>'. JRN-89: 'ETH' gives 2 rows, 'mythos' gives 75, 'zzzz' shows 'No markets found'; sort toggles desc/asc; clicking a row opens /trade/PERP_ETH_USDC. JRN-90: step 1 and step 2 inline errors are correct; a valid submit shows boosted-success and the record was in Mongo boosted_applications (I deleted it); the API rejects duplicates and bad telegram/wallet/email/region/channels/reason with 422. JRN-91/92: 16 of 17 CTAs open wallet-dialog, and picking MetaMask shows wallet-demo-notice ('MetaMask was not connected'), so nothing claims success. JRN-93: I crawled 37 routes (including /blog/omnivault, /blog/Orderly-one, /board/:id, /marketplace/frogly, docs pages and all /one pages) and found 0 forbidden hrefs; home and partners '1M+' accounts links go to /dashboard. /one, /one/permissionless-listing and /one/distributor sections are all present; the FAQ accordion works; one-rank-row-1 is live (vanguard_, 973 active); calculator defaults give $90.00K/month at 1 bps, same tier gives 0.1 bps, Diamond/Public gives 2 bps and $180K. The podium top 3 (Vanta, ALPIX, Raydium) match /board 30d volume. Q-38: scrollWidth is 390 on all 5 /one pages at 390px.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/one/boosted-applications", "issue": "The duplicate-email check is case-sensitive. email_validator normalizes only the domain, so 'test_x@example.com' and 'TEST_X@EXAMPLE.COM' both return 201. There is also no unique index, so two concurrent posts can both insert."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "JRN-91 onboarding step CTAs", "issue": "Step 01 'Create Builder profile' (Onboarding.jsx STEPS[0].cta = ['Create Builder profile', OO]) is a Link to /one, not a button that opens wallet-dialog. Step 02 'Set up your frontend' also goes to /one. 'Set up revenue' opens the dialog correctly. The review request lists 'Create Builder profile' among the CTAs that must open wallet-dialog. The CTA has no data-testid.", "affected_selectors": ["/onboarding step 01 CTA (no testid)"]}
+    ],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/test_phase8_one_api.py", "/app/test_reports/pytest/pytest_phase8.xml"],
+  "action_items": [
+    "Onboarding.jsx: change STEPS[0].cta to ['Create Builder profile', 'wallet'] (and consider step 02 too) so it opens wallet-dialog; add testids to the step CTAs",
+    "phase8.py: compare emails case-insensitively (store email.lower() or check with a case-insensitive regex) and add a unique index on boosted_applications.email"
+  ],
+  "critical_code_review_comments": [
+    "phase8.apply: find_one followed by insert_one is a race; a unique index plus catching DuplicateKeyError is more robust.",
+    "OneBoosted: the Thanks heading uses full_name.split(' ')[0], so a name like 'Dr. Jane' greets 'Dr.'. Cosmetic.",
+    "The stats on the boosted page show '—' while /board/stats loads on a cold cache (about 4s). That is acceptable, but there is no error fallback if the call fails."
+  ],
+  "updated_files": ["/app/backend/tests/test_phase8_one_api.py"],
+  "success_rate": {"backend": "97% (phase8 15/16; regression 151/152 run, the 1 failure is the known upstream staking-days condition)", "frontend": "97% (1 CTA mismatch out of about 35 checks)"},
+  "seed_data_creation": "None. All TEST_ boosted applications created by pytest and the UI run (test_ui_iter9_a7@example.com) were deleted by _id. The 1 pre-existing application was not touched.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "test_phase8_one_api.py needs REACT_APP_BACKEND_URL exported and reads MONGO_URL/DB_NAME from /app/backend/.env. It cleans up its records by _id. pytest.ini forces xdist, so use -n 1 for a single file. test_duplicate_email_case_insensitive fails until the case bug is fixed. The test_staking failure (6 history days) is upstream data. Upstream counts were 145 total / 78 community on 2026-12-11. The link crawl regex is ^https?://(dex|testnet-dex|dashboard|app|explorer|marketplace).orderly.network or orderly.network/docs. Do not run docs scans in parallel with pytest (ingress 429)."
+}

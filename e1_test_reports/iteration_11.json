@@ -1,0 +1,25 @@
+{
+  "iteration": 11,
+  "phase": "11",
+  "passed": 8,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [],
+  "notes": [
+    "No backend lane: i18n is static frontend files + localStorage (orderly.lang); no API-bearing criteria.",
+    "Live prices show '—' on localhost because ws://localhost:443/ws is refused (pre-existing dev env noise); symbols PERP_BTC_USDC unchanged after switch.",
+    "'Crypto' market tab maps to 暗号資産 in ja.json; no ログイン text on /trade after switch.",
+    "Home hero in ja reads 'あなたの～をローンチ' (composed heading, matches accepted deviation)."
+  ],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "JRN-112 picker placement", "name": "p11-picker-placement", "lane": "browser", "status": "passed", "evidence": "13 options in trade-lang-picker, en aria-pressed=true, ja option '日本語'; one-lang/board-lang buttons visible; 0 lang buttons on /, /dashboard, /explorer"},
+    {"criterion": "JRN-113 switch on trade", "name": "p11-trade-switch-ja", "lane": "browser", "status": "passed", "evidence": "html lang=ja, window flag survived (no reload); text: トレード, ウォレットを接続, 指値/成行, 買い/売り, ポジション; PERP_BTC_USDC unchanged"},
+    {"criterion": "JRN-114 site-wide apply", "name": "p11-sitewide-ja", "lane": "browser", "status": "passed", "evidence": "/, /dashboard, /explorer, /vaults: lang=ja, Japanese menus (トレーダー, エコシステム, ドキュメント), no raw keys"},
+    {"criterion": "JRN-115 English content kept", "name": "p11-english-content-kept", "lane": "browser", "status": "passed", "evidence": "Blog article body 'What can you build with Orderly?...' English; docs/home body English; nav Japanese"},
+    {"criterion": "JRN-116 persistence", "name": "p11-persistence", "lane": "browser", "status": "passed", "evidence": "After reload lang=ja and ウォレットを接続 visible; new tab on / lang=ja with Japanese text"},
+    {"criterion": "JRN-117 long languages mobile", "name": "p11-mobile-long-langs", "lane": "browser", "status": "passed", "evidence": "/one 390px de/ru/ja: scrollWidth 390==innerWidth, no raw keys, script detected per language"},
+    {"criterion": "JRN-117 long languages mobile (FAQ heading)", "name": "p11-one-faq-heading-ja", "lane": "browser", "status": "passed", "evidence": "/one/permissionless-listing FAQ heading: 'Builder からよくある質問' (single phrase)"},
+    {"criterion": "JRN-118 back to English + regression", "name": "p11-back-to-english", "lane": "browser", "status": "passed", "evidence": "Picked English on /trade: lang=en, 'Connect wallet'; /explorer, /docs/home, /blog, / render with no Japanese text"}
+  ]
+}

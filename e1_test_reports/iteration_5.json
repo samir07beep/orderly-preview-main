@@ -1,0 +1,11 @@
+{"passed":8,"failed":0,"bugs":[],"action_items":[],"retest_needed":false,
+"notes":["No backend lane: phase 5 data comes directly from api.orderly.org / ws-evm.orderly.org (no /api endpoints involved).","JRN-58: the order book (data-ts) updates in under 15s. BTC trades on this feed print rarely (the latest API trade was minutes old), so the trades assertion waits up to 90s for a new print. The row then updated live with no reload.","Earlier failures were in my test code, not the app: /explorer uses its own layout with no site-header, and a POST matcher was picking up preview-platform telemetry."],
+"checks":[
+{"criterion":"JRN-56 trade links internal","name":"p5-trade-links-internal","lane":"browser","status":"passed","evidence":"Hero Start Trading -> /trade BTC; announcement Demo DEX pill -> preview /trade"},
+{"criterion":"JRN-57 trade screen live","name":"p5-trade-live-screen","lane":"browser","status":"passed","evidence":"UI mark 47030.1 vs API 47030; 24h%, volume 3.93M, OI 10.48M, funding 0.0100% in 05:36:02; chart ready; asks+trades rows"},
+{"criterion":"JRN-58 live updates","name":"p5-live-updates","lane":"browser","status":"passed","evidence":"orderbook data-ts changed <15s; trade-row-0 changed without reload"},
+{"criterion":"JRN-59 timeframes","name":"p5-timeframes","lane":"browser","status":"passed","evidence":"1h and 1d -> data-resolution set, state ready, no chart-error"},
+{"criterion":"JRN-60/61 market switching","name":"p5-market-switch","lane":"browser","status":"passed","evidence":"search ETH -> URL PERP_ETH_USDC, label/legend ETH, mark within 1% of API; PERP_FAKE_USDC -> BTC"},
+{"criterion":"JRN-62/63/64 mocked wallet/order","name":"p5-mocked-wallet-order","lane":"browser","status":"passed","evidence":"submit opens wallet-dialog; MetaMask shows Demo mode notice; still Connect wallet; positions shows connect text; no POST to api.orderly.org"},
+{"criterion":"JRN-65 mobile, no crash","name":"p5-mobile-tabs-no-crash","lane":"browser","status":"passed","evidence":"390px scrollWidth<=391; tabs cycled 3x; desktop->mobile resize; 0 pageerrors, no 'Object is disposed'"},
+{"criterion":"Regression","name":"p5-regression-pages","lane":"browser","status":"passed","evidence":"/dashboard,/board,/explorer,/blog,/ HTTP ok and rendered content"}]}

@@ -1,0 +1,36 @@
+{
+  "summary": "Phase 10 tested on backend and frontend. Backend: the new tests/test_phase10_brand_trade_api.py passes 10 of 10. It checks every brand download and media URL (HTTP 200, ZIP/SVG), /api/trade/categories against upstream rwa/info and broker_id (community 78 = upstream 78), the new-in-30-days flag, and 12 vault charts fetched concurrently 3 times (all 200 with points). The full regression suite passes 224 of 224 in 138s. Frontend: JRN-104, REQ-178, Mascot, JRN-105, JRN-106, JRN-107, JRN-108 (except the readability defects below), JRN-109 on desktop and JRN-110 pass. JRN-111 passes: scrollWidth is 390 on all 8 /brand pages, /trade and /vaults. Found 1 real UI bug on mobile (the bell and language popovers are cut off at 390px) and 2 design defects in the light theme.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Trade NavIcons Pop (bell / language) at 390px", "issue": "The Pop component is absolute right-0 inside the small icon group, not the header. On mobile the 280px bell panel sits at x=-43, so the 'Notifications' title shows as 'fications'. The 240px language picker sits at x=-3. Both are cut off at the left screen edge.", "selector": "[data-testid=trade-notifications-panel], [data-testid=trade-language-picker]", "priority": "MEDIUM"},
+      {"component": "Trade NavIcons Pop overlay", "issue": "Each Pop has a fixed inset-0 z-40 backdrop. With the bell panel open, clicking the language (or layout) icon only closes the bell; the user must click a second time to open the language picker. Minor UX gap compared with the source.", "selector": "div.fixed.inset-0.z-40", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/trade light theme (.trade-light)", "issues": [
+        "Input placeholders stay white (::placeholder color is rgba(255,255,255,0.35)) on a white background. 'Search market' and the Price / Qty / Total hints (including the mark-price hint in Price) are invisible. Add a rule like: .trade-light input::placeholder { color: rgba(20,18,28,.4) }",
+        "[class*=\"bg-white/\"] also matches hover-only classes such as hover:bg-white/[0.06]. As a result the layout, bell, language and theme icon buttons (and other hover-bg elements) always show a grey box in light mode, and the sun icon has low contrast. Scope the rule so it does not match hover: variants."
+      ]},
+      {"screen": "/brand/color", "issues": ["The White swatch hex shows (and copies) as lowercase '#ffffff'; all the other hexes are uppercase (e.g. #6700CE). The source data is inconsistent."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_phase10_brand_trade_api.py", "/app/test_reports/pytest/pytest_results_iter11.xml"],
+  "action_items": [
+    "Keep the trade bell and language popovers on screen on mobile: anchor them to the header's right edge (e.g. fixed right-2 top-12 below lg), or put the relative wrapper around the full right-hand cluster.",
+    "Light theme: add a placeholder color for inputs, and stop the [class*='bg-white/'] and [class*='text-white/'] overrides from matching hover: variant classes.",
+    "Optional: let clicking a second nav icon while a popover is open open that icon's popover directly.",
+    "Optional: normalise the White swatch hex to #FFFFFF."
+  ],
+  "critical_code_review_comments": [
+    "phase6 vault_chart: the backoff sleep runs inside CHART_SEM, so one failing chart holds a semaphore slot for up to ~4.2s of retries. Under load this blocks the other charts. Consider sleeping outside the semaphore.",
+    "Markets.jsx: catCache is a module-level variable with no refresh, so the 'new' category never updates during a long session. Acceptable for now.",
+    "MarketList's tab uses one shared localStorage key (orderly.trade.marketTab), so the header selector and the side list always show the same tab. This is consistent and probably intended."
+  ],
+  "updated_files": ["/app/backend/tests/test_phase10_brand_trade_api.py"],
+  "success_rate": {"backend": "100% (224/224)", "frontend": "~92% (all journeys pass; one mobile popover clipping bug and light-theme placeholder/hover-bg defects)"},
+  "seed_data_creation": "None. Only localStorage was used (it was cleared in the test browser).",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Verified: JRN-104. There are 8 nav links, and active state is aria-current=page. Media counts: intro 8, logo 12, color 6, typography 16, motion 18 (12 videos), iconography 7, mascot 0. No broken images. Videos are autoplay+muted and play when scrolled into view (Chrome pauses them off-screen, which is expected). Downloads: logo 7, typography font 1, introduction 1, plus 14 on the overview; all return 200. prev/next work; intro prev goes to /brand; mascot has no next; an unknown slug redirects to /brand. REQ-178. 16 unique swatches; the clipboard gets the HEX and 'Copied' clears after 1.5s. JRN-105. Fav starts empty ('No favourites yet'); starring ETH, the header star, sync with the side list and persistence after reload all work. JRN-106 tab counts: all 145, crypto 57, tradfi 59, community 78, new 6. JRN-107. In 'left' the form x (282) is less than the chart x (578), and it persists. JRN-108. The theme persists. JRN-109. 13 languages, 12 disabled 'Soon'; Esc and outside click close the popovers. JRN-110. 12 sparks on each of 3 loads. Run the regression suite with REACT_APP_BACKEND_URL exported (default pytest.ini -n 2, ~140s). Note: on desktop the market-selector panel covers the side-markets list, so clicks meant for side-list items can land on the panel."
+}

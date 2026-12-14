@@ -1,0 +1,64 @@
+{
+  "summary": "Phase 11 i18n tested: JRN-112..118, picker placement, Q-46 scan of 17 pages in ja, and an English regression smoke test. Backend pytest: 224/224 passed. Every journey passed. Japanese coverage is good overall, but some UI strings are still English and there are a few translation defects: (1) the fallback word replacer translates single words inside live DEX descriptions and inside English sentences, giving mixed text; (2) the FAQ heading reads 'よくある / よくある質問' and the Partners heading reads 'Orderlyの...を探索'; (3) status chips and labels have no translation; (4) in de, number formats are mixed in the same view.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "FAQ hero h1 (split JSX heading)", "issue": "ja shows 'よくある' + 'よくある質問'. ja.json maps 'Frequently'->'よくある' and 'Asked Questions'->'よくある質問', so the words are repeated. Fix the 'Asked Questions' entry (e.g. '質問') or translate the heading as one unit.", "selector": "/faq h1", "priority": "MEDIUM"},
+      {"component": "Partners hero h1", "issue": "ja shows 'Orderlyの...を探索' followed by '統合エコシステム'. The literal '...' comes from the ja.json entry for \"Explore Orderly's\".", "selector": "/partners h1", "priority": "LOW"},
+      {"component": "i18n.js tr() word-run fallback", "issue": "When a text node contains a digit or one of :·$#%, every Latin word run that matches the dictionary is replaced. Results: mixed sentences such as Perp Anything '預け入れを実行, configure your market, and meet the launch requirements.' and live DEX descriptions on /board such as '暗号資産, Stocks and Commodities' and '= 入金, トレード, and Withdraw'. Live data should not be partly translated. Limit the fallback to short label-like nodes, or mark live data with data-i18n-skip.", "selector": "/board descriptions, /perp-anything", "priority": "MEDIUM"},
+      {"component": "Trade order type in de", "issue": "Order-type tab 'Market' is translated as 'Märkte' (plural of the noun, as in the markets list). It should be 'Markt'. The English key 'Market' is ambiguous.", "selector": "/trade order form tabs", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/one mobile 390px, English", "issues": ["The 'Sign in' header button wraps onto two lines ('Sign' / 'in') now that the globe button is in the header"]},
+      {"screen": "de locale numbers", "issues": ["Number formats are mixed in the same view: '47.433,1' and '+1.138,1' (locale-formatted) next to '+2.46%', '$2.84M', '0.0100%' and '$200.36B' (toFixed-based). The dashboard markets table shows '$0,01', while the orderbook prices are raw '47505.7'. Intl.NumberFormat and toFixed paths are not localised."]},
+      {"screen": "Docs header tabs in ja", "issues": ["Only 'AI & エージェント' is translated. 'Introduction', 'Build on Omnichain', 'Strategy vault', 'Troubleshooting' and 'Release notes' stay English (acceptable as docs content, but the tab row is inconsistent)"]}
+    ]
+  },
+  "q46_remaining_english_ui_strings_ja": {
+    "global_nav_footer": ["Builders (nav menu)", "About (footer heading)", "Vaults (nav/footer/heading — kept as-is in ja.json)"],
+    "/": ["Built on Orderly", "MCP Server", "heading fragment 'Orderly上'"],
+    "/dashboard": ["'(UTC days; last bar is today, partial)' in the source note"],
+    "/vaults": ["status/type chips: protocol, community, live, closing, closed; 'days'"],
+    "/staking": ["Powered by $ORDER"],
+    "/governance": ["Powered by Snapshot", "status chips: active, closed, vote"],
+    "/marketplace": ["category chips: Widget, Trading, Tool, Order Entry, Analytics, Chart, Indicator, Swap, Transfer, module", "'installs'"],
+    "/board": ["'+442 new (30D)'", "'volume'"],
+    "/perp-anything": ["'. Maker fees, liquidation fees and funding are not included in this share.'", "'/ year'", "'~269 days'", "FAQ answers 'Perp Anything lets Builders create…' and 'Community Listed markets have separate order books…'", "'. RWA uses supported assets…'", "'list', 'earn'"],
+    "/careers": ["Remote, Full-time, Part-time (job tags)"],
+    "/campaigns": ["'Prizes and odds' (possibly live data)"],
+    "/trade": ["'in' in 'Est. funding 0.0100% in 07:39:54'"],
+    "/one": ["'Boosted' in 'Boostedディストリビューター'"],
+    "/explorer, /onboarding, /faq, /team": ["essentially fully translated (only brand/data)"]
+  },
+  "passed_tests": [
+    "JRN-112: trade-lang-picker shows 13 options with the correct native names in the correct order; en has aria-pressed=true; after switching, ja has aria-pressed=true",
+    "JRN-113: switching to ja involves no navigation (a window marker survived, there were no framenavigated events) and the URL stays /trade/PERP_BTC_USDC; header, order form, tabs, orderbook and positions are in Japanese; symbols and prices are unchanged; html lang=ja",
+    "JRN-114: /, /dashboard, /explorer, /vaults and 13 other pages are in Japanese with no *-lang-button; de shows 47.433,1 / 3.701,90",
+    "JRN-115: article-body (blog) and docs-content stay English while the nav is Japanese",
+    "JRN-116: the choice survives reload and a new browser context created with the same storage state (orderly.lang=ja)",
+    "JRN-117: /one at 390px, de then ru: text switches; scrollWidth = clientWidth = 390 on /one, /one/markets, /one/distributor and /one/permissionless-listing; no raw keys",
+    "JRN-118: en from trade-lang restores all 8 sampled pages (no CJK characters left, html lang=en)",
+    "Pickers: one-lang on /one/*, board-lang on /board, board-dex-lang on /board/alpix, trade-lang on /trade; none on the other 14 pages",
+    "Regression: 14 pages load in English with their testids, the board row click opens BoardDex, no pageerrors; backend 224/224"
+  ],
+  "test_report_links": ["/app/backend/tests/", "/app/test_reports/pytest/pytest_results_iter12.xml"],
+  "action_items": [
+    "Fix the ja 'Asked Questions' entry (FAQ heading repeats 'よくある') and the Partners \"Explore Orderly's\" entry with the literal '...' (also check other locales for the same split-heading problem)",
+    "Restrict the tr() word-run fallback, or add data-i18n-skip to live data (board DEX descriptions, partner/marketplace descriptions), so sentences are not partly translated",
+    "Add translations for the remaining UI labels in the q46 list (vault/governance status chips, marketplace categories, career tags, 'Powered by …', Perp Anything sentence fragments, '+N new (30D)', 'volume', 'About')",
+    "Optional: localise toFixed/Intl-based number formats so de/fr/ru/etc. do not mix '.' and ',' decimals; translate 'Market' as an order type separately from 'Markets'",
+    "Optional: stop the /one mobile 'Sign in' button from wrapping (whitespace-nowrap)"
+  ],
+  "critical_code_review_comments": [
+    "i18n.js tr(): the regex fallback runs on any node that contains a digit or :·$#%, so it partly translates English sentences and live API text",
+    "LangKeyed remounts the whole route tree on a language change: trade form inputs and other local state are lost and WS/data effects run again (acceptable, but worth noting)",
+    "Prototype patch: toLocaleString with an explicit 'en-US' is also overridden to the chosen locale. That is intended, but any code that needs en-US (for example parsing) would break"
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100%", "frontend": "92% (all JRN pass; translation completeness/quality issues remain)"},
+  "seed_data_creation": "none",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Check language with localStorage orderly.lang plus document.documentElement.lang. There is no BoardDex link in /board rows; clicking a board-row-N navigates to /board/<broker_id>. /board/woofi shows 'DEX not found' (use alpix). The DOM translator works by English text lookup in src/locales/<lang>.json. To scan for remaining English, walk text nodes outside .article-body/.docs-prose/[data-i18n-skip]. Backend suite: export REACT_APP_BACKEND_URL; about 235s."
+}

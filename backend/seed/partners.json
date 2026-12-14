@@ -1,0 +1,577 @@
+[
+ {
+  "name": "Mememax",
+  "category": "Builder",
+  "description": "Meme-driven perpetuals platform bringing the energy of crypto culture to on-chain derivatives, powered by Orderly's shared orderbook for deep, bootstrapped liquidity.",
+  "logo": "/images/logos/mememax.png",
+  "initials": "MM",
+  "color": "#1a0a2e",
+  "url": "https://dex.orderly.network/en/board",
+  "order": 0
+ },
+ {
+  "name": "Arbitrum",
+  "category": "Ecosystem",
+  "description": "The leading L2 technology empowering builders to explore the largest L1 ecosystem — Ethereum. Orderly brings deep perp liquidity natively to Arbitrum.",
+  "logo": "/images/logos/arbitrum.svg",
+  "initials": "AB",
+  "color": "#0a1a2e",
+  "url": "https://arbitrum.io/",
+  "order": 1,
+  "chain_id": "42161"
+ },
+ {
+  "name": "Starchild",
+  "category": "Product",
+  "description": "A personal AI agent platform that brings research, building, automation, market intelligence, and execution into one connected workspace.",
+  "logo": "/images/logos/starchild-token.png",
+  "initials": "SC",
+  "color": "#F84600",
+  "url": "https://iamstarchild.com/?utm_source=orderly&utm_medium=partner",
+  "order": 2
+ },
+ {
+  "name": "Vanta",
+  "category": "Builder",
+  "description": "A self-custodial multi-asset perp DEX for trading crypto, equities, commodities, and FX from a single on-chain account.",
+  "logo": "/images/logos/vanta.jpg",
+  "initials": "VA",
+  "color": "#101214",
+  "url": "https://www.vanta.exchange",
+  "order": 3
+ },
+ {
+  "name": "Optimism",
+  "category": "Ecosystem",
+  "description": "Leading Ethereum L2 powering Orderly's innovative settlement layer via OP Stack. Fast, cheap, and fully EVM-compatible — the backbone of Orderly's settlement.",
+  "logo": "/images/logos/optimism.svg",
+  "initials": "OP",
+  "color": "#3a0a0a",
+  "url": "https://www.optimism.io/",
+  "order": 4,
+  "chain_id": "10"
+ },
+ {
+  "name": "LayerZero",
+  "category": "Product",
+  "description": "Omnichain interoperability protocol designed for lightweight message passing across chains. LayerZero powers the cross-chain messaging that underpins Orderly's omnichain design.",
+  "logo": "/images/logos/layerzero.svg",
+  "initials": "LZ",
+  "color": "#10111a",
+  "url": "https://layerzero.network/",
+  "order": 5
+ },
+ {
+  "name": "BTSE",
+  "category": "Builder",
+  "description": "Crypto exchange offering simple, secure and efficient cryptocurrency trading, enhanced by Orderly's institutional-grade liquidity infrastructure.",
+  "logo": "/images/logos/btse.png",
+  "initials": "BT",
+  "color": "#0d2233",
+  "url": "https://dex.btse.com/",
+  "order": 6
+ },
+ {
+  "name": "Polygon",
+  "category": "Ecosystem",
+  "description": "The value layer of the internet that allows anyone to create and exchange value, powered by zero-knowledge technology. Orderly is live on Polygon.",
+  "logo": "/images/logos/polygon.svg",
+  "initials": "PL",
+  "color": "#2a0a4a",
+  "url": "https://polygon.technology/",
+  "order": 7,
+  "chain_id": "137"
+ },
+ {
+  "name": "Pyth",
+  "category": "Product",
+  "description": "A decentralized oracle network delivering real-time market data from institutional sources to smart contracts.",
+  "logo": "/images/logos/pyth.svg",
+  "initials": "PY",
+  "color": "#1a0a1a",
+  "url": "https://pyth.network/",
+  "order": 8
+ },
+ {
+  "name": "Alpix.io",
+  "category": "Builder",
+  "description": "Professional-grade perpetual futures exchange combining a powerful trading interface with deep liquidity from Orderly's omnichain shared orderbook.",
+  "logo": "/images/logos/Alpix.jpg",
+  "initials": "AP",
+  "color": "#0a2010",
+  "url": "https://alpix.io",
+  "order": 9
+ },
+ {
+  "name": "Base",
+  "category": "Ecosystem",
+  "description": "Secure, low-cost, builder-friendly Ethereum L2 built to bring the next billion users onchain. Orderly DEXes on Base benefit from shared orderbook liquidity.",
+  "logo": "/images/logos/base.png",
+  "initials": "BS",
+  "color": "#0a0a3a",
+  "url": "https://base.org/",
+  "order": 10,
+  "chain_id": "8453"
+ },
+ {
+  "name": "Wormhole",
+  "category": "Product",
+  "description": "Generic message passing protocol connecting 30+ blockchains. Wormhole's cross-chain bridging infrastructure supports secure asset movement across Orderly's omnichain network.",
+  "logo": "/images/logos/wormhole.png",
+  "initials": "WH",
+  "color": "#1a0a2e",
+  "url": "https://wormhole.com/",
+  "order": 11
+ },
+ {
+  "name": "Raydium",
+  "category": "Builder",
+  "description": "The leading Solana AMM and DEX powering DeFi with concentrated liquidity, farms, and perps - connected to Orderly's shared orderbook on Solana.",
+  "logo": "/images/logos/raydium.png",
+  "initials": "RY",
+  "color": "#1a0a4a",
+  "url": "https://raydium.io/swap",
+  "order": 12
+ },
+ {
+  "name": "Mantle",
+  "category": "Ecosystem",
+  "description": "High-performance Ethereum L2 with modular architecture and a large ecosystem fund. Orderly brings institutional perp liquidity natively to Mantle.",
+  "logo": "/images/logos/mantle.svg",
+  "initials": "MT",
+  "color": "#0a1a1a",
+  "url": "https://www.mantle.xyz/",
+  "order": 13,
+  "chain_id": "5000"
+ },
+ {
+  "name": "Stargate Finance",
+  "category": "Product",
+  "description": "Fully composable liquidity transport protocol enabling seamless cross-chain asset transfers. Stargate powers USDC.e bridging to the Orderly Chain, connecting it to 55+ blockchain ecosystems.",
+  "logo": "/images/logos/stargate.png",
+  "initials": "STG",
+  "color": "#0a1a10",
+  "url": "https://stargate.finance/",
+  "order": 14
+ },
+ {
+  "name": "FillX",
+  "category": "Builder",
+  "description": "A professional-grade on-chain trading interface offering perpetual futures with efficient order execution and deep liquidity via Orderly's shared orderbook.",
+  "logo": "/images/logos/fillx.jpg",
+  "initials": "FX",
+  "color": "#0a1a2e",
+  "url": "https://fillx.io",
+  "order": 15
+ },
+ {
+  "name": "Ethereum",
+  "category": "Ecosystem",
+  "description": "The world's leading programmable blockchain and the foundation of decentralized finance. Orderly's settlement layer is built on the OP Stack, securing all perp trading activity with Ethereum's security guarantees.",
+  "logo": "/images/logos/eth.png",
+  "initials": "ETH",
+  "color": "#0a0e2e",
+  "url": "https://ethereum.org/",
+  "order": 16,
+  "chain_id": "1"
+ },
+ {
+  "name": "Google Cloud",
+  "category": "Product",
+  "description": "Global cloud computing platform partnering with Orderly to drive secure, scalable DeFi adoption. Google Cloud supports Orderly's SDK infrastructure and co-ran an AI bounty program with the ecosystem.",
+  "logo": "/images/logos/google-cloud.svg",
+  "initials": "GC",
+  "color": "#0a0a1a",
+  "url": "https://cloud.google.com/",
+  "order": 17
+ },
+ {
+  "name": "WOOFi Pro",
+  "category": "Builder",
+  "description": "All the tools you need, in one place. WOOFi Pro offers professional-grade perpetual trading with deep liquidity powered by Orderly's shared orderbook.",
+  "logo": "/images/logos/woofi.png",
+  "initials": "WF",
+  "color": "#1a3a5c",
+  "url": "https://pro.woofi.com/",
+  "order": 18
+ },
+ {
+  "name": "Sei Network",
+  "category": "Ecosystem",
+  "description": "The fastest Layer-1 blockchain optimized for trading, with sub-400ms finality and a built-in order matching engine. Orderly's shared orderbook brings deep cross-chain perp liquidity natively to Sei.",
+  "logo": "/images/logos/sei.png",
+  "initials": "SEI",
+  "color": "#0e0a1a",
+  "url": "https://www.sei.io/",
+  "order": 19,
+  "chain_id": "1329"
+ },
+ {
+  "name": "Halborn",
+  "category": "Product",
+  "description": "A leading blockchain security firm providing smart contract audits and security assessments for Web3 projects.",
+  "logo": "/images/logos/Halborn.jpg",
+  "initials": "HB",
+  "color": "#1a0a0a",
+  "url": "https://www.halborn.com/",
+  "order": 20
+ },
+ {
+  "name": "FastX",
+  "category": "Builder",
+  "description": "A high-performance perpetual futures trading platform delivering fast execution and deep liquidity powered by Orderly's omnichain shared orderbook.",
+  "logo": "/images/logos/FastX.png",
+  "initials": "FX",
+  "color": "#0a1a2e",
+  "url": "https://fastx.co",
+  "order": 21
+ },
+ {
+  "name": "Avalanche",
+  "category": "Ecosystem",
+  "description": "High-throughput Layer-1 with sub-second finality and a scalable subnet architecture. Orderly extends its omnichain orderbook to Avalanche, giving builders access to deep, shared perp liquidity.",
+  "logo": "/images/logos/Avalanche.png",
+  "initials": "AVAX",
+  "color": "#2a0a0a",
+  "url": "https://www.avax.network/",
+  "order": 22,
+  "chain_id": "43114"
+ },
+ {
+  "name": "Zellic",
+  "category": "Product",
+  "description": "A security research company specializing in audits of smart contracts, cryptography, and complex blockchain systems.",
+  "logo": "/images/logos/Zellic.jpg",
+  "initials": "ZL",
+  "color": "#0a101a",
+  "url": "https://www.zellic.io/",
+  "order": 23
+ },
+ {
+  "name": "PERPTools",
+  "category": "Builder",
+  "description": "AI-powered perpetuals trading interface bringing intelligent order routing and strategy execution on top of Orderly's omnichain infrastructure.",
+  "logo": "/images/logos/perptools.jpg",
+  "initials": "PT",
+  "color": "#0a1a2e",
+  "url": "https://app.perptools.ai/",
+  "order": 24
+ },
+ {
+  "name": "Solana",
+  "category": "Ecosystem",
+  "description": "High-performance blockchain with sub-second finality and ultra-low fees. Orderly's shared orderbook is fully integrated on Solana, giving builders native access.",
+  "logo": "/images/logos/solana.svg",
+  "initials": "SOL",
+  "color": "#0a1a2e",
+  "url": "https://solana.com/",
+  "order": 25,
+  "chain_id": "900900900"
+ },
+ {
+  "name": "Guardian Audits",
+  "category": "Product",
+  "description": "A Web3 security firm focused on smart contract audits and vulnerability detection for DeFi protocols.",
+  "logo": "/images/logos/Guardian.jpg",
+  "initials": "GA",
+  "color": "#0a1a0a",
+  "url": "https://guardianaudits.com/",
+  "order": 26
+ },
+ {
+  "name": "DEXLESS",
+  "category": "Builder",
+  "description": "A next-generation decentralized perpetuals exchange offering seamless on-chain derivatives trading with deep liquidity from Orderly's shared orderbook.",
+  "logo": "/images/logos/dexless.jpg",
+  "initials": "DL",
+  "color": "#0a0a1a",
+  "url": "https://dexless.exchange/perp/PERP_ETH_USDC",
+  "order": 27
+ },
+ {
+  "name": "Sonic",
+  "category": "Ecosystem",
+  "description": "The fastest EVM Layer-1 blockchain, delivering high throughput and ultra-low fees. Orderly deployed its omnichain orderbook on Sonic in January 2025, bringing shared liquidity to the ecosystem.",
+  "logo": "/images/logos/sonic.png",
+  "initials": "S",
+  "color": "#1a0a06",
+  "url": "https://www.soniclabs.com/",
+  "order": 28,
+  "chain_id": "146"
+ },
+ {
+  "name": "Chainlink",
+  "category": "Product",
+  "description": "A leading decentralized oracle network enabling smart contracts to securely access off-chain data and services.",
+  "logo": "/images/logos/Chainlink.jpg",
+  "initials": "CL",
+  "color": "#0a0a1a",
+  "url": "https://chain.link/",
+  "order": 29
+ },
+ {
+  "name": "Aden",
+  "category": "Builder",
+  "description": "Fully featured DeFi trading platform with a focus on user experience and institutional-grade execution, built on top of Orderly's orderbook infrastructure.",
+  "logo": "/images/logos/aden.png",
+  "initials": "AD",
+  "color": "#1a0a36",
+  "url": "https://aden.finance/",
+  "order": 30
+ },
+ {
+  "name": "Berachain",
+  "category": "Ecosystem",
+  "description": "High-performance EVM-compatible L1 powered by Proof-of-Liquidity consensus. Orderly integrated Berachain in February 2025, enabling DEXes like Kodiak to offer perps with 100+ trading pairs and up to 50x leverage.",
+  "logo": "/images/logos/berachain.png",
+  "initials": "BR",
+  "color": "#0a1206",
+  "url": "https://www.berachain.com/",
+  "order": 31,
+  "chain_id": "80094"
+ },
+ {
+  "name": "Stork",
+  "category": "Product",
+  "description": "A low-latency oracle designed to provide fast and reliable data feeds for high-performance DeFi applications.",
+  "logo": "/images/logos/Stork.jpg",
+  "initials": "ST",
+  "color": "#1a1a0a",
+  "url": "https://www.stork.network/",
+  "order": 32
+ },
+ {
+  "name": "Velto",
+  "category": "Builder",
+  "description": "Next-generation perpetual futures platform delivering a seamless trading experience, built on Orderly's shared orderbook for deep, bootstrapped liquidity.",
+  "logo": "/images/logos/velto.jpg",
+  "initials": "VL",
+  "color": "#0a1a2e",
+  "url": "https://bld-foggy-harbor.velto.com/perp/PERP_ETH_USDC",
+  "order": 33
+ },
+ {
+  "name": "BNB Chain",
+  "category": "Ecosystem",
+  "description": "High-performance EVM-compatible blockchain with one of the largest DeFi ecosystems. Orderly's integration on BNB Chain gives builders access to a shared orderbook with deep, bootstrapped perp liquidity.",
+  "logo": "/images/logos/BNB chain.png",
+  "initials": "BNB",
+  "color": "#1a1000",
+  "url": "https://www.bnbchain.org/",
+  "order": 34,
+  "chain_id": "56"
+ },
+ {
+  "name": "What.Exchange",
+  "category": "Builder",
+  "description": "A clean, fast perpetuals trading interface with advanced order types and portfolio tools, built on Orderly's omnichain liquidity network.",
+  "logo": "/images/logos/whatexchange.png",
+  "initials": "WX",
+  "color": "#0d2033",
+  "url": "https://www.what.exchange/",
+  "order": 35
+ },
+ {
+  "name": "ADI",
+  "category": "Ecosystem",
+  "description": "ADI is a supported chain on Orderly's omnichain orderbook.",
+  "logo": "/images/logos/adi.png",
+  "initials": "ADI",
+  "color": "#0a1a2e",
+  "url": "https://explorer.adifoundation.ai/",
+  "order": 36,
+  "chain_id": "36900"
+ },
+ {
+  "name": "Orange Perps",
+  "category": "Builder",
+  "description": "Perpetual futures DEX built for traders who demand speed and reliability, tapping into Orderly's omnichain orderbook for deep, bootstrapped liquidity.",
+  "logo": "/images/logos/orange-perps.jpg",
+  "initials": "OP",
+  "color": "#2a1200",
+  "url": "https://home.orangeperps.com",
+  "order": 37
+ },
+ {
+  "name": "X Layer",
+  "category": "Ecosystem",
+  "description": "An EVM Layer 2 built for the next generation of onchain financial markets. Orderly brings shared perp liquidity to its open, unified, and composable ecosystem.",
+  "logo": "/images/logos/xlayer.jpg",
+  "initials": "XL",
+  "color": "#a8a8a8",
+  "url": "https://web3.okx.com/xlayer",
+  "order": 38,
+  "chain_id": "196"
+ },
+ {
+  "name": "UXUY",
+  "category": "Builder",
+  "description": "Multi-chain crypto wallet and trading platform offering seamless access to decentralized markets, powered by Orderly's shared liquidity infrastructure.",
+  "logo": "/images/logos/uxuy.jpg",
+  "initials": "UX",
+  "color": "#1a0a36",
+  "url": "https://www.uxuy.com/",
+  "order": 39
+ },
+ {
+  "name": "Robinhood Chain",
+  "category": "Ecosystem",
+  "description": "Robinhood Chain is a supported chain on Orderly's omnichain orderbook.",
+  "logo": null,
+  "initials": "ETH",
+  "color": "#0a1a2e",
+  "url": "https://robinhoodchain.blockscout.com",
+  "order": 40,
+  "chain_id": "4663"
+ },
+ {
+  "name": "Primit",
+  "category": "Builder",
+  "description": "A multi-asset perpetual DEX on Avalanche combining fast execution with transparent, verifiable on-chain settlement.",
+  "logo": "/images/logos/Primit.jpg",
+  "initials": "PR",
+  "color": "#101c22",
+  "url": "https://primit.io",
+  "order": 41
+ },
+ {
+  "name": "Pangolin",
+  "category": "Builder",
+  "description": "Pangolin is Avalanche's premier and most battle-tested DEX, low fees, and high-performance trading across spot, perps and advanced AMM designs.",
+  "logo": "/images/logos/Pangolin.jpg",
+  "initials": "PG",
+  "color": "#0a2a1a",
+  "url": "https://perps.pangolin.exchange",
+  "order": 42
+ },
+ {
+  "name": "Arthur",
+  "category": "Builder",
+  "description": "A decentralized perpetuals DEX delivering professional-grade derivatives trading with deep liquidity powered by Orderly's shared orderbook.",
+  "logo": "/images/logos/Arthur.png",
+  "initials": "AR",
+  "color": "#1a0a0a",
+  "url": "https://arthurdex.com",
+  "order": 43
+ },
+ {
+  "name": "Kodiak",
+  "category": "Builder",
+  "description": "Perpetual futures trading platform on Berachain, powered by Orderly's shared orderbook for deep, bootstrapped liquidity from day one.",
+  "logo": "/images/logos/kodiak.jpg",
+  "initials": "KD",
+  "color": "#1a1200",
+  "url": "https://perps.kodiak.finance/",
+  "order": 44
+ },
+ {
+  "name": "Holy Labs",
+  "category": "Builder",
+  "description": "A next-generation DeFi trading protocol built on Orderly's infrastructure, enabling advanced on-chain derivatives and perpetual futures trading.",
+  "logo": "/images/logos/holy labs.jpg",
+  "initials": "HL",
+  "color": "#0a1a36",
+  "url": "https://holylabs.xyz/",
+  "order": 45
+ },
+ {
+  "name": "Solinu Exchange",
+  "category": "Builder",
+  "description": "A decentralized trading platform bringing accessible perpetual futures to users with seamless on-chain execution backed by Orderly's shared liquidity layer.",
+  "logo": "/images/logos/solinu.jpg",
+  "initials": "SL",
+  "color": "#0a1a0a",
+  "url": "https://solinu.exchange",
+  "order": 46
+ },
+ {
+  "name": "Interlink",
+  "category": "Builder",
+  "description": "AI-native trading infrastructure connecting on-chain liquidity across ecosystems, leveraging Orderly's omnichain orderbook for deep, unified market depth.",
+  "logo": "/images/logos/interlink.jpg",
+  "initials": "IL",
+  "color": "#061a2e",
+  "url": "https://interlinklabs.ai",
+  "order": 47
+ },
+ {
+  "name": "AEGIS",
+  "category": "Builder",
+  "description": "A decentralized derivatives exchange offering secure and efficient perpetual futures trading, built on Orderly's shared orderbook infrastructure.",
+  "logo": "/images/logos/aegis.jpg",
+  "initials": "AG",
+  "color": "#0a1a1a",
+  "url": "https://aegisdex.io",
+  "order": 48
+ },
+ {
+  "name": "NuttyDex",
+  "category": "Builder",
+  "description": "A community-built omnichain perpetuals DEX offering fast, self-custodial trading through Orderly's shared liquidity.",
+  "logo": "/images/logos/nutty.jpg",
+  "initials": "NT",
+  "color": "#4f91bd",
+  "url": "https://www.nutty.fun",
+  "order": 49
+ },
+ {
+  "name": "TOPOX",
+  "category": "Builder",
+  "description": "A high-performance perpetuals DEX offering fast execution, deep liquidity, and access to crypto and global markets across multiple chains.",
+  "logo": "/images/logos/topox.png",
+  "initials": "TX",
+  "color": "#07151a",
+  "url": "https://www.topox.io",
+  "order": 50
+ },
+ {
+  "name": "Novex Finance",
+  "category": "Builder",
+  "description": "A decentralized perpetuals exchange offering seamless on-chain derivatives trading with deep liquidity from Orderly's shared orderbook.",
+  "logo": "/images/logos/Novex Finance.jpg",
+  "initials": "NV",
+  "color": "#1a0a10",
+  "url": "https://quests.novex.finance/",
+  "order": 51
+ },
+ {
+  "name": "JEFE TOKEN",
+  "category": "Builder",
+  "description": "An AI-powered Web3 ecosystem on Sonic combining leveraged trading, market intelligence, competitions, rewards, and community experiences.",
+  "logo": "/images/logos/JFEE.png",
+  "initials": "JEFE",
+  "color": "#ffffff",
+  "url": "https://dex.jefetoken.com/",
+  "order": 52
+ },
+ {
+  "name": "Pump Space",
+  "category": "Builder",
+  "description": "An Avalanche-native DEX and community launchpad combining meme-coin creation, liquidity, and accessible on-chain trading.",
+  "logo": "/images/logos/pump space.png",
+  "initials": "PS",
+  "color": "#f58c93",
+  "url": "https://pumpspace.io",
+  "order": 53
+ },
+ {
+  "name": "LOL DEX",
+  "category": "Builder",
+  "description": "LOL DEX leverages Orderly One to bring native perpetual trading into the LOL ecosystem, turning community activity into a sustainable source of growth through fee capture.",
+  "logo": "/images/logos/lol.jpg",
+  "initials": "LOL",
+  "color": "#1a1a0a",
+  "url": "https://www.loldex.lol/perp/PERP_ETH_USDC/",
+  "order": 54
+ },
+ {
+  "name": "VOOI",
+  "category": "Builder",
+  "description": "Cross-chain perp DEX aggregator that routes orders to the deepest available liquidity - including Orderly's shared orderbook across supported chains.",
+  "logo": "/images/logos/VOOI.jpg",
+  "initials": "VO",
+  "color": "#052e32",
+  "url": "https://vooi.io/",
+  "order": 55
+ }
+]

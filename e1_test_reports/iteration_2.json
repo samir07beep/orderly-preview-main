@@ -1,0 +1,10 @@
+{"passed":6,"failed":0,"bugs":[],"action_items":[],"retest_needed":false,
+"notes":["Combined criteria into 5 browser checks + 3 backend tests; Phase 1 home/dashboard regression covered in nav-phase2-pages-regression","Partner 'Visit' is a span inside the card anchor (target=_blank on the card <a>) — acceptable","Blog list/article console showed 2 x 404 resource loads (expected: /blog/does-not-exist API 404)"],
+"checks":[
+{"criterion":"JRN-24/25/26 + JRN-20/22 + JRN-27/28 API","name":"test_tscheck_phase2.py","lane":"backend","status":"passed","evidence":"3 passed: GET /api/partners counts All56/Builder30/Ecosystem15/Product11, 12/page, pages disjoint; /api/blog/featured[0]='Introducing Orderly Demo DEX'; list desc by date 6/page; Educational filter; /api/blog/articles/does-not-exist 404"},
+{"criterion":"JRN-17/18 + JRN-19","name":"perp-hero-ticker-faq","lane":"browser","status":"passed","evidence":"hero copy+buttons, volume ~$200B, active markets=145 (=/api/markets rows), BTC-PERP $47,513.40 within 1% of API 47506.5, -5.95% red rgb(255,99,144); 25,000 USDC present; FAQ expands"},
+{"criterion":"JRN-20/21/22/23 Partners","name":"partners-tabs-pagination","lane":"browser","status":"passed","evidence":"stats labels, tab counts 56/30/15/11, 12 cards, page2 disjoint, Ecosystem shows Arbitrum/Optimism no Builder cards, card anchor target=_blank"},
+{"criterion":"JRN-24..28 Blog list + article","name":"blog-list-article-404","lane":"browser","status":"passed","evidence":"featured title, 6 cards with min read, page2 differs, Educational tab only Educational, article page cover/title/date/read time/body, 404 'Article not found' link back to blog"},
+{"criterion":"JRN-29 mobile","name":"mobile-phase2-no-hscroll","lane":"browser","status":"passed","evidence":"390px scrollWidth overflow <=1px on all three pages"},
+{"criterion":"JRN-30 + Phase 1 regression","name":"nav-phase2-pages-regression","lane":"browser","status":"passed","evidence":"header+footer links open perp-anything/partners/blog pages; Team -> coming-soon; home stats + /dashboard load"}
+]}

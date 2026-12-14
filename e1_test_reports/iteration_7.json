@@ -1,0 +1,20 @@
+{
+  "iteration": 7,
+  "phase": "7",
+  "passed": 6,
+  "failed": 0,
+  "bugs": [],
+  "notes": [
+    {"severity": "low", "type": "note", "detail": "JRN-77: /docs/home renders no 'On this page' TOC. API /api/docs/page?path=/home returns toc=[]. The source home.md has only H1 headings and no H2/H3, so an empty TOC matches the source. The TOC does render on pages that have headings, e.g. funding-rate shows 'Settlement schedule'. The check verifies the TOC on that page."}
+  ],
+  "action_items": [],
+  "retest_needed": false,
+  "checks": [
+    {"criterion": "JRN-80/81, 82/83, 78, 79 (API side)", "name": "test_tscheck_phase7_docs.py", "lane": "backend", "status": "passed", "evidence": "4 passed: GET /api/docs/stats served 655/655 (100%); search 'funding rate' >0 results, 'zzqxv' []; get-builder-volume html has no <ParamField/<Card; /does/not/exist 404; 20 nav pages have no href to orderly.network/docs"},
+    {"criterion": "JRN-76/85 + JRN-77", "name": "p7-docs-links-home", "lane": "browser", "status": "passed", "evidence": "Home page docs links contain no orderly.network/docs links and none open in a new tab; ToS -> /docs/introduction/terms-of-service, Privacy -> /docs/introduction/privacy-policy; the footer click navigates in the same tab; /docs/home shows content, sidebar and tabs; TOC visible on funding-rate (see note)"},
+    {"criterion": "JRN-78 + JRN-79", "name": "p7-api-page-copy-next", "lane": "browser", "status": "passed", "evidence": "get-builder-volume shows GET and the /v1/ path with no raw MDX text; Copy -> 'Copied'; no anchors to orderly.network/docs; Next changes the title and stays on localhost /docs/"},
+    {"criterion": "JRN-80/81 + JRN-82", "name": "p7-search-notfound", "lane": "browser", "status": "passed", "evidence": "Search 'funding rate' -> result click opens funding-rate; 'zzqxv' -> 'No results found'; /docs/does/not/exist -> 'Page not found' with a link to /docs/home"},
+    {"criterion": "JRN-84 mobile", "name": "p7-mobile-docs", "lane": "browser", "status": "passed", "evidence": "At 390px the API page has scrollWidth <= 392; docs-menu-toggle opens docs-mobile-menu"},
+    {"criterion": "Regression", "name": "p7-regression-pages", "lane": "browser", "status": "passed", "evidence": "Via preview ingress URL: /, /trade, /board, /explorer, /vaults, /governance each return <400 and have non-blank content"}
+  ]
+}

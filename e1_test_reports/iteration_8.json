@@ -1,0 +1,12 @@
+{"passed":8,"failed":0,"bugs":[],"action_items":[],"retest_needed":false,
+"notes":"Phase 8: 7 criteria. First-run failures in p8-one-nav, p8-boosted-form and p8-mocked-actions were mistakes in my test scripts (strict-mode selector; form has 2 steps with a Continue button; demo notice shows only after a wallet is picked), not app bugs. All passed after the scripts were corrected. Fixture emails use the tscheck-p8* prefix.",
+"checks":[
+{"criterion":"JRN-88/89/90 API (markets count, distributors, boosted store/dup/empty)","name":"test_tscheck_phase8_one.py","lane":"backend","status":"passed","evidence":"4 passed: GET /api/one/markets rows == upstream futures count; GET /api/one/distributors 200; POST boosted-applications 2xx then duplicate email 4xx; empty {} -> 422"},
+{"criterion":"JRN-86 internal Orderly One","name":"p8-internal-one","lane":"browser","status":"passed","evidence":"All 'Orderly One' anchors href=/one with no target=_blank; hero Start Building -> /one shows the hero title"},
+{"criterion":"JRN-87 Orderly One nav","name":"p8-one-nav","lane":"browser","status":"passed","evidence":"markets/perp-anything/distributor/boosted pages render; leaderboard -> /board"},
+{"criterion":"JRN-88/89 markets","name":"p8-markets","lane":"browser","status":"passed","evidence":"All count matches api.orderly.org futures; every community row has a badge; zzzz -> No markets found; ETH row -> /trade/PERP_ETH_USDC"},
+{"criterion":"JRN-90 boosted form","name":"p8-boosted-form","lane":"browser","status":"passed","evidence":"Inline errors on empty step 1 and step 2; valid submit shows boosted-success; repeat email via API rejected"},
+{"criterion":"JRN-91/92 mocked actions","name":"p8-mocked-actions","lane":"browser","status":"passed","evidence":"one-sign-in, one-start-building, one-listing-launch, mp-my-listings, mp-submit each open wallet-dialog; demo notice says 'not connected'"},
+{"criterion":"JRN-93 no external app links","name":"p8-no-external-links","lane":"browser","status":"passed","evidence":"0 forbidden anchors across 8 pages plus a blog article"},
+{"criterion":"JRN-94 mobile + regression","name":"p8-mobile-regression","lane":"browser","status":"passed","evidence":"5 /one pages have no horizontal scroll at 390px; /, /trade, /explorer, /vaults, /docs/home load"}
+]}

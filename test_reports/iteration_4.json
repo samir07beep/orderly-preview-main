@@ -1,0 +1,45 @@
+{
+  "summary": "Phase 4 run covering /board, /board/:id, /explorer, link rewiring, and regression of Phases 1-3. Backend: 93 of 96 pytest tests pass. The 58 Phase 1-3 tests still pass. The new file tests/test_phase4_api.py has 38 tests, and 3 of them fail on one real bug: upstream anonymous rows have no brokerId, and that crashes whole leaderboard pages. Live data matches upstream: #1 Vanta, total 136, latest block within 30 of the source (Q-15, Q-19). Images serve image/webp. Unknown brokers return 404 'DEX not found'. Explorer whitelist and 404s are correct, and openapi is current. UI: JRN-39 to JRN-55 pass, with two defects: the board fails on some pages, and Tokens pagination in the explorer repeats page 1. There is no horizontal scroll at 390px on 12 board and explorer routes. All Live DEXs, Explorer, Start Trading, Built on Orderly and FAQ links go to internal /board and /explorer in the same tab. Phase 1-3 pages load with no page errors.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "GET /api/board/leaderboard", "issue": "_row() reads x['brokerId'], but upstream anonymous (stealth) rows have only isAnonymous, totalVolume, totalPnl, totalBrokerFee, totalFee and lastUpdated, with no brokerId or id. The resulting KeyError ('upstream ... failed: brokerId' in backend.err.log) makes the whole page return 503 'Leaderboard unavailable'. Reproduced live for sort=volume&period=30d&offset=100 (UI /board?page=6), fee/30d/80, fee/90d/120, pnl/30d/60 and pnl/90d/40. Pages that come after a stealth DEX can't be reached. Fix: use x.get('brokerId') with a synthetic id such as f'anon-{offset+i}', make DexRow.broker_id Optional, and make the anonymous row non-clickable in the UI. The React key also needs a fallback.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "GET /api/explorer/{path}", "issue": "If the upstream rejects query params it returns 422, and the proxy maps that to 404 'Not found'. For example, tokens?...&x=1 gives 404. This is acceptable, but it hides bad-param errors."},
+      {"endpoint": "GET /api/explorer/main-page/blocks", "issue": "Backend TTL is 8s and the frontend polls every 8s, so a poll can hit a cache entry that is about 7.9s old. Observed refresh interval was about 16s (the block number stayed the same for 3 polls over 18s). Use a TTL of about 4s, or poll at 5s."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Explorer Tokens list pagination (and any cursor holding null values)", "issue": "Blockscout tokens next_page_params includes fiat_value:null and market_cap:null. axios drops null params, so Blockscout ignores the cursor and page 2 shows the same items as page 1 (verified in the UI and via the API). Fix in lib/explorer.js: map null to '' before the request. The backend proxy already forwards empty strings correctly, and the test confirms it.", "selector": "[data-testid='explorer-tokens-pager-next']", "priority": "MEDIUM"},
+      {"component": "Board error state", "issue": "When the leaderboard request fails, pagination is hidden (it renders only when res is set). A user on a failing page (e.g. ?page=6) has no prev or next control, only Refresh.", "selector": "[data-testid='board-error']", "priority": "MEDIUM"},
+      {"component": "Board out-of-range page", "issue": "/board?page=99 shows the empty table with the label '1961-136 of 136 · 20 / page' and '99 / 7'. Clamp the page to the number of pages, or show an empty state.", "selector": "[data-testid='board-pagination-range']", "priority": "LOW"},
+      {"component": "Board invalid query", "issue": "/board?sort=bogus or an invalid period sends the raw value, gets a 422, shows 'Leaderboard unavailable' and no tab is selected. Fall back to the defaults (volume/30d) when the URL values are not in SORTS or PERIODS.", "selector": "[data-testid^='board-sort-']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/board/:brokerId", "issues": ["The stat cards show volume, builder revenue and total fee, but there is no PnL card, while the board table has a PnL column. This is optional."]},
+      {"screen": "/explorer mobile menu", "issues": ["The API item reads 'API | API' (a badge plus a label) when read as text. Check the screen-reader label."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_phase4_api.py", "/app/backend/tests/test_phase3_api.py", "/app/backend/tests/test_phase2_content_api.py", "/app/backend/tests/test_orderly_api.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Handle anonymous leaderboard rows without brokerId in phase4._row: make broker_id Optional or synthetic, keep the row in the list as 'Stealth DEX', make it non-clickable, and give it a React key fallback. Today several pages return 503.",
+    "Explorer pagination: send null cursor values as '' (for example, in useExplorer map params with v === null to ''), so that Tokens page 2 differs from page 1.",
+    "Board: keep the pagination controls visible on error, clamp ?page to the number of pages, and fall back to the defaults for an invalid sort or period in the URL.",
+    "Optional: lower the main-page blocks/transactions TTL below the 8s poll interval so Latest blocks really refreshes about every 8s."
+  ],
+  "critical_code_review_comments": [
+    "phase4.py: the whitelist regex and fullmatch block traversal (../etc/passwd returns 404). Param keys are limited to [a-z_] and at most 10 params. persist=False for detail and search avoids Mongo cache bloat. These are good.",
+    "phase4.py: _img is an in-process dict with no size bound. Images are also upserted to Mongo board_images on every fetch (with no hash check before the write), which means up to 40 update_one calls per leaderboard page every 60s. Skip the write when the hash is unchanged.",
+    "phase4.py dex_detail: unknown brokers are not cached, so every unknown id hits upstream. This is fine at current scale.",
+    "Board.jsx: set() uses functional setSearchParams. Fast consecutive clicks worked in testing.",
+    "useExplorer suppresses exhaustive-deps and keys on the serialized params. Because axios strips nulls, the key changes while the request params don't. This is the root cause of the tokens pagination bug."
+  ],
+  "updated_files": ["/app/backend/tests/test_phase4_api.py"],
+  "success_rate": {"backend": "97% (93/96; 3 failures from the single anonymous-row bug)", "frontend": "~90%: JRN-39..55 pass, except the board pages affected by the anonymous-row 503s and the tokens pagination"},
+  "seed_data_creation": "None. Read-only tests; no data created.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Live data on 2026-12-10: upstream sort=fee orders by totalBrokerFee (builder revenue), not totalFee. The tests account for this. Upstream anonymous rows lack brokerId and land at offsets that vary by sort and period; test_all_pages_load_incl_anonymous_rows scans every page. BTSE DEX (#4 by 30D volume) has no logo, so it shows the initials circle. Raydium has a token (RAY); Vanta has none. Explorer testids: latest-block-link-N, tx-table-hash-N, tx-from-link, address-balance, explorer-{blocks|txs|tokens}-pager-next|prev|page, token-tabs-transfers|holders, explorer-no-results, explorer-not-found-home. Run pytest with xdist (the default)."
+}

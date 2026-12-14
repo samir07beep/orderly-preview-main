@@ -1,0 +1,45 @@
+{
+  "summary": "Retest of the iteration_7 Phase 7 docs fixes. All 8 requested fixes are verified. Backend pytest: 153/153 passed. The first run hit 80 ingress 429 errors because I ran the 655-page scan at the same time; that was my own load, not an app bug. scan_docs_fidelity.py over 655 pages found zero raw card/tab/accordion/JSX/md-link markers outside code and zero orderly.network/docs hrefs. A new scan (scan_docs_iter8.py) found 0 GitHub [!NOTE] markers, 0 descriptions with ** or backticks, 0 sidebar titles with backticks, and only the 3 accepted broken internal links (llms.txt, llms-full.txt, sdks/hooks/orders). On 18 site routes, every a[href^='/docs'] resolves to a path in /api/docs/nav, and none has a target attribute. One new bug was found: the 'On this page' TOC text is built from raw markdown, so 359 TOC entries show backslash escapes (for example 'Stake \\$ORDER'), and escaped underscores are mangled ('TP\\_SL' shows as 'TP\\SL', 'x86\\_64' shows as 'x86\\64').",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "/api/docs/page (toc field) - docs_render.py line 73", "issue": "heading_open builds the TOC text from the raw inline source (tokens[idx+1].content) and strips `*_ with a regex. Markdown escapes are left in: 359 TOC entries contain a backslash. Examples: /introduction/tokenomics/order-staking/staking shows 'Stake \\$ORDER' and 'Claim \\$USDC (legacy system)'; /build-on-omnichain/user-flows/algo-order-samples shows 'TP\\SL' (source 'TP\\_SL'); /ai-agents/agent-cli shows 'Linux x86\\64'. The H2/H3 headings themselves render correctly."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Home AgenticQuickStart internal docs links", "issue": "agent-full-docs-link, trading-mcp-link, developer-compare-link and cli-reference-link now open in the same tab (no target), as required. They are still plain <a> tags (ALink), so clicking them reloads the whole page instead of using SPA navigation. Low priority: use SmartLink or react-router Link for internal hrefs.", "affected_selectors": ["[data-testid='agent-full-docs-link']", "[data-testid='trading-mcp-link']", "[data-testid='cli-reference-link']"]}
+    ],
+    "design_issues": [
+      {"screen": "Docs H1 and prev/next cards", "issues": ["The page title (not the sidebar) still shows backticks on 4 pages, e.g. 'Agent CLI (`orderly`)' on /docs/ai-agents/agent-cli and 'CLI reference (`orderly-devkit`)'. The sidebar is clean. Optional: strip the backticks or render them as <code>."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/scan_docs_fidelity.py", "/app/backend/tests/scan_docs_iter8.py", "/app/backend/tests/test_phase7_docs_api.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "docs_render.py heading_open: build the TOC text from the rendered inline children (concatenate the content of text and code_inline children of tokens[idx+1]) instead of running re.sub on the raw source. Then rebuild with scrape_docs.py --build-only. This fixes the 359 TOC entries with backslashes (\\$ORDER, TP\\SL, x86\\64).",
+    "Optional: in AgenticQuickStart, ALink could use SmartLink/Link for internal /docs hrefs to avoid a full page reload.",
+    "Optional: strip backticks in page titles (H1 and the prev/next labels), as was done for the sidebar."
+  ],
+  "critical_code_review_comments": [
+    "docs_render.py line 73: the regex removes '_' and '*' from the raw source even when they are escaped or literal, which corrupts text such as TP_SL and x86_64 in the TOC.",
+    "/build-on-omnichain/builder-marketplace/integrate-host shows literal '**Import' because the source markdown has escaped \\*\\*. This is faithful to the source, so not a bug."
+  ],
+  "verified_fixes": [
+    "(1) nav-traders-api, footer-link-traders-api and on-orderly-card-sdk-api go to /docs/build-on-omnichain/introduction, which renders 'Introduction' with no 404, via SPA. cli-reference-link goes to /docs/ai-agents/agent-cli.",
+    "(2) Marketplace 'Learn more' goes to /docs/build-on-omnichain/builder-marketplace/introduction and Staking 'Learn more about staking' goes to /docs/introduction/tokenomics/order-staking/staking; both use SPA navigation (window marker kept).",
+    "(3) The AgenticQuickStart links have no target attribute and open in the same tab.",
+    "(4) No [!NOTE] marker is visible on /addresses (3 callouts) or /ai-agents/overview (1 callout); 0 hits across 655 pages.",
+    "(5) /introduction/faqs has 10 accordions and a nested card; /withdrawal-deposit has Java/TypeScript tabs nested in an accordion, and switching works.",
+    "(6) 0 descriptions with ** or backticks.",
+    "(7) .doc-method has flex-shrink:0 and nowrap: the GET badge is 37x26 px at 390px with no horizontal overflow.",
+    "(8) 0 sidebar nav titles with backticks."
+  ],
+  "regression": "Docs search ('staking' gave 21 results and clicking one navigates), the docs 404 page, prev/next, code copy ('Copied'), tabs and the mobile menu all work. Smoke test of 16 Phase 1-6 routes: all render an h1 (/trade has no h1 by design) with no page errors.",
+  "updated_files": ["/app/backend/tests/scan_docs_iter8.py"],
+  "success_rate": {"backend": "100% (153/153 pytest)", "frontend": "100% of requested retests; 1 new minor TOC bug"},
+  "seed_data_creation": "none",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Never run the 655-page scans at the same time as pytest: the preview ingress rate-limits (429). Export REACT_APP_BACKEND_URL before running. scan_docs_iter8.py uses 4 workers with a 429 retry and checks GitHub markers, description markdown, title backticks and broken internal links. Tabs on /withdrawal-deposit sit inside a closed <details>, so open it before clicking. .doc-method badges appear only on endpoint pages (e.g. /docs/build-on-omnichain/restful-api/public/get-staking-overview). Accepted broken links: /docs/llms.txt, /docs/llms-full.txt, /docs/sdks/hooks/orders."
+}

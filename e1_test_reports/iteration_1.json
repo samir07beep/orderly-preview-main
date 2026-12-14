@@ -1,0 +1,12 @@
+{"passed":6,"failed":0,"blocked":1,"retest_needed":true,"bugs":[],
+"action_items":[{"type":"blocked","item":"JRN-4 upstream-failure fallback not exercised: needs api.orderly.org made unreachable, and the tester cannot change the environment. /api/stats does expose stale/updated_at fields. Verify by hand (e.g. block outbound access, confirm cached values or the '—' placeholder render)."}],
+"checks":[
+{"criterion":"JRN-3 live stats API","name":"test_tscheck_api.py::test_stats_live","lane":"backend","status":"passed","evidence":"GET /api/stats total_volume 200344427960.92 within 1% of upstream perp_volume_ltd; ytd/30d/7d/24h/tvl/OI present"},
+{"criterion":"JRN-12 markets API + JRN-16 openapi + history","name":"test_tscheck_api.py::test_markets,test_openapi,test_history","lane":"backend","status":"passed","evidence":"/api/markets has PERP_BTC_USDC; /api/openapi.json 200; /api/volume/history 200"},
+{"criterion":"JRN-7/8 newsletter API","name":"test_tscheck_api.py::test_newsletter","lane":"backend","status":"passed","evidence":"new email 2xx; duplicate returns 409 'already'; 'notanemail' -> 'Please enter a valid email'"},
+{"criterion":"JRN-1/2/5 homepage structure + JRN-3 live stats UI","name":"home-structure-stats","lane":"browser","status":"passed","evidence":"nav, announcement bar, hero, ticker BTC/ETH/XAU/NVDA, Raydium/WOOFi, section order, 6 stats, $200.xxB in stats and Battle-Tested, 6 why cards, 4 on-orderly cards"},
+{"criterion":"JRN-4 upstream failure","name":"home-structure-stats","lane":"browser","status":"blocked","evidence":"Cannot simulate upstream outage"},
+{"criterion":"JRN-6 tabs/copy + JRN-7/8 newsletter UI","name":"home-agentic-newsletter","lane":"browser","status":"passed","evidence":"tab text differs, Copied shown; Thanks/already subscribed/valid email messages (409 console error is expected duplicate)"},
+{"criterion":"JRN-9/10/11 navigation","name":"nav-dropdown-docs-comingsoon","lane":"browser","status":"passed","evidence":"Builders dropdown has all 9 items; Docs link opens orderly docs with target=_blank; Team leads to coming-soon page, home link works"},
+{"criterion":"JRN-12/13/14 dashboard","name":"dashboard-data-search-sort","lane":"browser","status":"passed","evidence":">=7 stats, chart rendered, BTC row; search BTC/zzzz; volume sort desc then asc"},
+{"criterion":"JRN-15 mobile","name":"mobile-menu-no-hscroll","lane":"browser","status":"passed","evidence":"scrollWidth<=390, menu bg rgb(9,6,16) opaque, close works"}]}

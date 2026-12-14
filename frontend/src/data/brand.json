@@ -1,0 +1,762 @@
+[
+ {
+  "slug": "introduction",
+  "title": "Introduction",
+  "desc": "What the Orderly brand stands for, plus the core assets that represent it.",
+  "media": [
+   {
+    "k": "video",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/295e764b2fafac0be23a20f3.mp4",
+    "name": "Orderly Logo.mp4",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/cb0658646c740d2493d4ace4.png",
+    "name": "en wide.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/4e3afcff6376e9af0a665af7.png",
+    "name": "PHONE.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/0e4330b001299878283b9c13.png",
+    "name": "Orderly Branding.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/3603b50757a7794151c05ca8.png",
+    "name": "2Frame 1618871228.png",
+    "dont": false
+   },
+   {
+    "k": "video",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/e6de2758481882ad8cded9b1.mp4",
+    "name": "Orderly One - The Firt Perp DEX Launchpad.mp4",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/19bb1c0c0acc42ba83beadbf.png",
+    "name": "Group 1597879177.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/b61341758c705b4501aeb312.png",
+    "name": "Orderly Colour 1.png",
+    "dont": false
+   }
+  ],
+  "swatches": [],
+  "downloads": [
+   {
+    "name": "Full brand pack (ZIP)",
+    "url": "https://orderly.network/brand/assets/a79e509adb7ee386f18f3f81.zip"
+   }
+  ]
+ },
+ {
+  "slug": "logo",
+  "title": "Logo",
+  "desc": "The Orderly mark, wordmark and product lockups, with the variants to use on light and dark backgrounds.",
+  "media": [
+   {
+    "k": "video",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/49236c12cb98a8d29db7aee3.mp4",
+    "name": "Orderly_Logo_v1.mp4",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/d81b081f131884057f967b88.png",
+    "name": "Orderly V1.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/400667f6fcf23c376fc7c4f6.png",
+    "name": "Orderly V3.png",
+    "dont": false
+   },
+   {
+    "k": "video",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/e7d139cfcdea86079bfb439a.mp4",
+    "name": "OrderlyOne_Logo_v1.mp4",
+    "dont": false
+   },
+   {
+    "k": "video",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/ffe427d7673f89238707df28.mp4",
+    "name": "OrderlySDK_Logo_v1.mp4",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/2d5348e79103f4681d071fa3.jpg",
+    "name": "OrderlySDK V1.jpg",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/988e0189cb28d84acaa66ae1.jpg",
+    "name": "OrderlySDK V2.jpg",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/90709df0d3ec3322a8fa9d54.jpg",
+    "name": "OrderlySDK V3.jpg",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/af8c9323884f16f64af0a767.png",
+    "name": "OrderlySDK V3.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/598734b95cbda49d8ec922d5.jpg",
+    "name": "OmniVault V1.jpg",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/cc28d113c2ebefd0c2ea1cb4.jpg",
+    "name": "OmniVault V2.jpg",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/ad644a16501d1ce90135454c.jpg",
+    "name": "OmniVault V3.jpg",
+    "dont": false
+   }
+  ],
+  "swatches": [],
+  "downloads": [
+   {
+    "name": "Orderly logos (ZIP)",
+    "url": "https://orderly.network/brand/assets/1bc53c4c984b281efb625164.zip"
+   },
+   {
+    "name": "Logo pack (ZIP)",
+    "url": "https://orderly.network/brand/assets/20a1506c4d9c974c88577dde.zip"
+   },
+   {
+    "name": "Orderly One logos (ZIP)",
+    "url": "https://orderly.network/brand/assets/09ea3b42d5da945dfb3e1e6f.zip"
+   },
+   {
+    "name": "Orderly SDK logos (ZIP)",
+    "url": "https://orderly.network/brand/assets/5d8847c7eb653ee169bb8ec5.zip"
+   },
+   {
+    "name": "OmniVault logos (ZIP)",
+    "url": "https://orderly.network/brand/assets/b3de858fc9e6af0347e915c7.zip"
+   },
+   {
+    "name": "Wordmark, dark purple (SVG)",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/764f76edaa1ac5518abe11a5.svg"
+   },
+   {
+    "name": "Orderly V2 mark (SVG)",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/50abc37fc38d951f6ce805ba.svg"
+   }
+  ]
+ },
+ {
+  "slug": "color",
+  "title": "Color",
+  "desc": "The Orderly palette. Click any swatch to copy its HEX value.",
+  "media": [
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/4d189d755e7f1ddcc0926434.png",
+    "name": "Orderly Colour 3.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/604731f98412aed0c5360bfb.png",
+    "name": "Group 1597879065.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/3cf2c1ea9d9e79ff4ab08e09.png",
+    "name": "Orderly Colour 4.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/73fda909d2b9ac45465cc726.png",
+    "name": "Frame 1618871855.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/b986f926e6963800172a0f6a.png",
+    "name": "Orderly Colour 23.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/1141ddb99634a69a2eeb811e.png",
+    "name": "Orderly Colour 8.png",
+    "dont": false
+   }
+  ],
+  "swatches": [
+   {
+    "k": "swatch",
+    "name": "Orderly Purple / 200",
+    "hex": "#6700CE",
+    "rgb": {
+     "b": 206,
+     "g": 0,
+     "r": 103
+    },
+    "cmyk": {
+     "c": 79,
+     "k": 0,
+     "m": 86,
+     "y": 0
+    }
+   },
+   {
+    "k": "swatch",
+    "name": "Orderly Light Purple / 100",
+    "hex": "#9C75FF",
+    "rgb": {
+     "b": 255,
+     "g": 117,
+     "r": 156
+    },
+    "cmyk": {
+     "c": 57,
+     "k": 0,
+     "m": 57,
+     "y": 0
+    }
+   },
+   {
+    "k": "swatch",
+    "name": "Purple / 50",
+    "hex": "#E9DEFF",
+    "rgb": {
+     "b": 255,
+     "g": 222,
+     "r": 233
+    },
+    "cmyk": {
+     "c": 9,
+     "k": 0,
+     "m": 13,
+     "y": 0
+    }
+   },
+   {
+    "k": "swatch",
+    "name": "Purple / 300",
+    "hex": "#3F0086",
+    "rgb": {
+     "b": 134,
+     "g": 0,
+     "r": 63
+    },
+    "cmyk": {
+     "c": 88,
+     "k": 0,
+     "m": 100,
+     "y": 13
+    }
+   },
+   {
+    "k": "swatch",
+    "name": "White",
+    "hex": "#FFFFFF",
+    "rgb": {
+     "b": 255,
+     "g": 255,
+     "r": 255
+    },
+    "cmyk": {
+     "c": 0,
+     "k": 0,
+     "m": 0,
+     "y": 0
+    }
+   },
+   {
+    "k": "swatch",
+    "name": "Black",
+    "hex": "#000000",
+    "rgb": {
+     "b": 0,
+     "g": 0,
+     "r": 0
+    },
+    "cmyk": {
+     "c": 0,
+     "k": 100,
+     "m": 0,
+     "y": 0
+    }
+   },
+   {
+    "k": "swatch",
+    "name": "Black 50",
+    "hex": "#E6E8EA",
+    "rgb": {
+     "b": 234,
+     "g": 232,
+     "r": 230
+    },
+    "cmyk": {
+     "c": 2,
+     "k": 8,
+     "m": 1,
+     "y": 0
+    }
+   },
+   {
+    "k": "swatch",
+    "name": "Black 100",
+    "hex": "#CACED3",
+    "rgb": {
+     "b": 211,
+     "g": 206,
+     "r": 202
+    },
+    "cmyk": {
+     "c": 4,
+     "k": 17,
+     "m": 2,
+     "y": 0
+    }
+   },
+   {
+    "k": "swatch",
+    "name": "Black 200",
+    "hex": "#AEB4BC",
+    "rgb": {
+     "b": 188,
+     "g": 180,
+     "r": 174
+    },
+    "cmyk": {
+     "c": 7,
+     "k": 26,
+     "m": 4,
+     "y": 0
+    }
+   },
+   {
+    "k": "swatch",
+    "name": "Black 300",
+    "hex": "#929AA5",
+    "rgb": {
+     "b": 165,
+     "g": 154,
+     "r": 146
+    },
+    "cmyk": {
+     "c": 12,
+     "k": 35,
+     "m": 7,
+     "y": 0
+    }
+   },
+   {
+    "k": "swatch",
+    "name": "Black 400",
+    "hex": "#76808F",
+    "rgb": {
+     "b": 143,
+     "g": 128,
+     "r": 118
+    },
+    "cmyk": {
+     "c": 17,
+     "k": 44,
+     "m": 10,
+     "y": 0
+    }
+   },
+   {
+    "k": "swatch",
+    "name": "Black 500",
+    "hex": "#5E6673",
+    "rgb": {
+     "b": 115,
+     "g": 102,
+     "r": 94
+    },
+    "cmyk": {
+     "c": 18,
+     "k": 55,
+     "m": 11,
+     "y": 0
+    }
+   },
+   {
+    "k": "swatch",
+    "name": "Black 600",
+    "hex": "#474D57",
+    "rgb": {
+     "b": 87,
+     "g": 77,
+     "r": 71
+    },
+    "cmyk": {
+     "c": 18,
+     "k": 66,
+     "m": 11,
+     "y": 0
+    }
+   },
+   {
+    "k": "swatch",
+    "name": "Black 700",
+    "hex": "#2B2F36",
+    "rgb": {
+     "b": 54,
+     "g": 47,
+     "r": 43
+    },
+    "cmyk": {
+     "c": 20,
+     "k": 79,
+     "m": 13,
+     "y": 0
+    }
+   },
+   {
+    "k": "swatch",
+    "name": "Black 800",
+    "hex": "#1E2026",
+    "rgb": {
+     "b": 38,
+     "g": 32,
+     "r": 30
+    },
+    "cmyk": {
+     "c": 21,
+     "k": 85,
+     "m": 16,
+     "y": 0
+    }
+   },
+   {
+    "k": "swatch",
+    "name": "Black 900",
+    "hex": "#14151A",
+    "rgb": {
+     "b": 26,
+     "g": 21,
+     "r": 20
+    },
+    "cmyk": {
+     "c": 23,
+     "k": 90,
+     "m": 19,
+     "y": 0
+    }
+   }
+  ],
+  "downloads": []
+ },
+ {
+  "slug": "typography",
+  "title": "Typography",
+  "desc": "The typefaces and type styles used across Orderly products and communications.",
+  "media": [
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/8ec56fc5299ffbdb9fe6fe9d.png",
+    "name": "Group 1597879927.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/b732141bcc5b1e85738721eb.png",
+    "name": "Group 1597879928.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/b767d6822092d6fd85103394.png",
+    "name": "Group 1597879929.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/4426b0d1a7334dbf088e2b85.png",
+    "name": "figma_guide.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/de3a2a11ee347e7ff52491e8.png",
+    "name": "Group 1597879918.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/91fb962e5f15f2905e3b6127.png",
+    "name": "Group 1597879919.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/9c45e164f640b6ef238eafa5.png",
+    "name": "Group 1597879920.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/2e630429e364c696b1fd4a30.png",
+    "name": "Group 1597879921.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/c57a96ebb65dd2c370c8f82b.png",
+    "name": "Group 1597879930.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/bb77fdfb6695081013aa86d5.png",
+    "name": "Group 1597879931.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/06db9adf6598b4974e07e272.png",
+    "name": "Group 1597879922.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/fac028d919bc8a04c5b6361d.png",
+    "name": "Group 1597879932.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/33b55b79c849d8b2b3fa9440.png",
+    "name": "Group 1597879925.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/9d5f76e3055ee486b0010af7.png",
+    "name": "Group 1597879923.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/366ad0ea78bd6933d33a9871.png",
+    "name": "Group 1597879924.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/da0d65625bf1f096af15f5b5.png",
+    "name": "Group 1597879926.png",
+    "dont": false
+   }
+  ],
+  "swatches": [],
+  "downloads": [
+   {
+    "name": "Orderly font (ZIP)",
+    "url": "https://orderly.network/brand/assets/ed0f9784360d79a710999cbe.zip"
+   }
+  ]
+ },
+ {
+  "slug": "motion",
+  "title": "Motion",
+  "desc": "Animation principles and reference clips for the brand in motion.",
+  "media": [
+   {
+    "k": "video",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/0b1e5b016ccfefbc0725867b.mp4",
+    "name": "orderly01 purpose.mp4",
+    "dont": false
+   },
+   {
+    "k": "video",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/35c44a0155ea34524a1619a4.mp4",
+    "name": "orderly02 effortless.mp4",
+    "dont": false
+   },
+   {
+    "k": "video",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/5401ebb3e685047da3716a32.mp4",
+    "name": "orderly03 natural.mp4",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/a442684785f745bf5afbd730.png",
+    "name": "orderly_keyframes_01.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/39e9f139fcb5134f2877cc8d.png",
+    "name": "orderly_keyframes_02.png",
+    "dont": false
+   },
+   {
+    "k": "video",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/0980f931ba7dd77e8db7e395.mp4",
+    "name": "moneyz.mp4",
+    "dont": false
+   },
+   {
+    "k": "video",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/2021cf541d25558f0ec2d7ec.mp4",
+    "name": "UCC_with_logos_v05.mp4",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/01ceb255650e0bd726dc7040.png",
+    "name": "orderly_keyframes_03.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/d4d9fd47d87b887dbface35c.png",
+    "name": "orderly_keyframes_04.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/f018c226602d9d50fa996ba0.png",
+    "name": "orderly_keyframes_05.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/1e09743e8308dc597d817596.png",
+    "name": "orderly_keyframes_06.png",
+    "dont": false
+   },
+   {
+    "k": "video",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/184f02a804ab1ff9f3d5db73.mp4",
+    "name": "ord01 word by word.mp4",
+    "dont": false
+   },
+   {
+    "k": "video",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/bfc341ff32617f4d7e7ce9ca.mp4",
+    "name": "ord02 upward motion.mp4",
+    "dont": false
+   },
+   {
+    "k": "video",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/89419ab902041c8bfec97191.mp4",
+    "name": "ord03 expressive emphasis.mp4",
+    "dont": false
+   },
+   {
+    "k": "video",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/8db13cba87c66f29b830cea6.mp4",
+    "name": "Orderly_Logo_v03.mp4",
+    "dont": false
+   },
+   {
+    "k": "video",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/4a02346d4616567612ab4519.mp4",
+    "name": "orderly01 motion blur.mp4",
+    "dont": false
+   },
+   {
+    "k": "video",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/9a50aa40f0652537c6c2f8e2.mp4",
+    "name": "orderly02 low framerates.mp4",
+    "dont": false
+   },
+   {
+    "k": "video",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/f721871b8e6a526e2e4cc934.mp4",
+    "name": "orderly03 fading.mp4",
+    "dont": false
+   }
+  ],
+  "swatches": [],
+  "downloads": []
+ },
+ {
+  "slug": "iconography",
+  "title": "Iconography",
+  "desc": "Orderly's icons are built on the Google Material icon system, adapted to the brand style.",
+  "media": [
+   {
+    "k": "video",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/43c570466b436c6947311d72.mp4",
+    "name": "icons.mp4",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/c28d99e0a00c97524fc0dab8.png",
+    "name": "Orderly Iconography 05.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/d53bbfaebca3c8abb38d6b76.png",
+    "name": "Orderly Iconography 03.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/358a9ac7e094c74b4e80f46a.png",
+    "name": "Orderly Iconography 02.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/e33d03a9afacce6d2b5c1af1.png",
+    "name": "Orderly Iconography 04.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/834d379ebaa394ef5a55391d.png",
+    "name": "Orderly Iconography 06.png",
+    "dont": false
+   },
+   {
+    "k": "img",
+    "url": "https://oss.orderly.network/static/brand-guidelines/assets/729246affdf4eed3732c9112.png",
+    "name": "Iconography 02.png",
+    "dont": false
+   }
+  ],
+  "swatches": [],
+  "downloads": []
+ },
+ {
+  "slug": "mascot",
+  "title": "Mascot",
+  "desc": "Orderly's mascot and its merchandise. Open the official brand guidelines to view and use the mascot artwork.",
+  "media": [],
+  "swatches": [],
+  "downloads": []
+ }
+]

@@ -1,0 +1,51 @@
+{
+  "summary": "Phase 7 (Docs clone, JRN-76..85) backend and UI testing, plus a Phase 1-6 regression smoke test. Backend: 153/153 pytest pass, including the new test_phase7_docs_api.py with 13 tests. Stats are 655/655 at 100% coverage. Nav has the 8 tabs in order, with methods on the API pages. /page works for /home and returns 404 and 422 where expected. The builder-volume endpoint panel is correct. Search puts 'Funding Rate' first, and 'zzqxv' returns []. All 4 routes are in openapi.json. All 655 nav paths return 200, with no orderly.network/docs hrefs. Prev/next follow the sidebar order. UI (desktop): /docs redirects to /docs/home. The sidebar marks the current page with aria-current, the top tabs switch sections, and the TOC shows at xl. The api-authentication Full Example tabs (Java/Python/TypeScript/Shell) switch panes. The endpoint panel shows Parameters (broker_id), Response fields and a JSON example. Copy changes to 'Copied' and back. Internal links and Next/Prev stay in the SPA. The search button and Ctrl+K open search; results are clickable, and 'No results found' and Esc work. The 404 page and its home link work. The footer Terms and Privacy links open our docs pages in the same tab. Q-33: loads took 584, 971 and 736 ms. Q-34: at 390px, 27 docs pages and 20 site routes have no page-level horizontal scroll, and the mobile menu opens the sidebar and closes on navigation. The iteration 6 /marketplace/frogly overflow is fixed. FAILURES: 3 site-wide docs links open the 404 page, the main one being the API link shown on every page. Home agent docs links open in a new tab. 58 pages show a raw '[!NOTE]'. Markers nested inside accordions are not rendered (2 pages). 207 page descriptions show raw markdown. On mobile the GET/POST badge wraps one letter per line.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "docs_render.py render_page (nested markers)", "issue": "'> > [card]' and '> > [tab]' blocks nested inside an '[accordion]' are rendered by r.block() as a plain blockquote with literal '[card]' or '[tab]' text. Seen on /introduction/faqs (accordion 'How do I get started?', EVM Quick Start card) and /build-on-omnichain/user-flows/withdrawal-deposit (accordion 'Code generation via ABI file', Java/TypeScript tabs). The marker blocks need to be processed recursively inside accordion, tab and card bodies."},
+      {"endpoint": "docs_render.py callouts", "issue": "GitHub-style callouts '> [!NOTE]' (and probably [!WARNING]/[!TIP]) are not matched by the CALLOUT regex. They render as a generic info callout with a visible '[!NOTE]' paragraph on 58 pages, e.g. /build-on-omnichain/addresses, /build-on-omnichain/api-authentication, /ai-agents/overview and trading-fees. Strip the '[!TYPE]' marker and use it to pick the callout kind."},
+      {"endpoint": "docs_render.py description", "issue": "207 page descriptions keep raw markdown, e.g. '**Limit: 10 requests per 1 second**' on almost every RESTful API page and backticks on /build-on-omnichain/builder-marketplace/usage-prompt-and-readme. The frontend shows this as text in docs-description. Render it with md.renderInline (and serve as html) or strip the markdown."},
+      {"endpoint": "docs content links", "issue": "3 internal links inside docs pages point to paths we don't serve: /docs/llms.txt and /docs/llms-full.txt (on /ai-agents/overview) and /docs/sdks/hooks/orders (on /sdks/hooks/positions/use-position-stream)."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Site-wide 'API' link (lib/links.js URLS.sdkApi and the Traders NAV_GROUPS item)", "issue": "/docs/build-on-omnichain/evm-api/introduction is not a docs page, so it shows docs-not-found (404). This is the link users click from header nav-traders-api, footer footer-link-traders-api (on every page) and the home on-orderly-card-sdk-api card. Point it to an existing page, e.g. /docs/build-on-omnichain/building-on-omnichain or a restful-api introduction page.", "selector": "[data-testid='nav-traders-api'], [data-testid='footer-link-traders-api'], [data-testid='on-orderly-card-sdk-api']", "priority": "HIGH"},
+      {"component": "Marketplace.jsx 'Learn more'", "issue": "href='/docs/sdks/plugins' returns 404. Use /docs/build-on-omnichain/builder-marketplace/... or the matching SDK page. It is also a raw <a>, which reloads the whole page; use Link.", "selector": "Marketplace.jsx line 48", "priority": "MEDIUM"},
+      {"component": "Staking.jsx 'Learn more about staking'", "issue": "href='/docs/introduction/order-token/staking' returns 404. The real path is /docs/introduction/tokenomics/order-staking/staking. It is also a raw <a> (full reload).", "selector": "Staking.jsx line 41", "priority": "MEDIUM"},
+      {"component": "AgenticQuickStart ALink", "issue": "ALink hardcodes target=_blank. The internal /docs links agent-full-docs-link, trading-mcp-link and developer-compare-link therefore open in a new tab, which breaks the same-tab requirement (JRN-76). Use {...ext(href)} instead of target=_blank.", "selector": "[data-testid='agent-full-docs-link'], [data-testid='trading-mcp-link'], [data-testid='developer-compare-link']", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Docs endpoint panel at 390px", "issues": ["The .doc-method badge (GET/POST) gets squeezed and wraps one letter per line (G / E / T). Add shrink-0 and whitespace-nowrap to the badge. The long .doc-path scrolls inside the panel, which is acceptable."]},
+      {"screen": "Docs sidebar", "issues": ["Some sidebarTitles show literal backticks, e.g. 'CLI reference (`orderly-devkit`)' and 'How to write `usagePrompt` and the GitHub README'. Strip them or render as code."]},
+      {"screen": "Docs TOC", "issues": ["On endpoint pages the TOC lists 'OpenAPI', which comes from the source '## OpenAPI' heading. This is fine. The active-heading highlight did not update after clicking a TOC link near the end of a page (minor)."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_phase7_docs_api.py", "/app/backend/tests/scan_docs_fidelity.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Fix the dead API link URLS.sdkApi (/docs/build-on-omnichain/evm-api/introduction returns 404). It is used in the header Traders > API item, the footer API link and the home SDK & API card.",
+    "Fix the Marketplace 'Learn more' (/docs/sdks/plugins) and Staking 'Learn more' (/docs/introduction/tokenomics/order-staking/staking) hrefs, and use react-router Link.",
+    "In AgenticQuickStart, change ALink to use ext(href) so the internal /docs links open in the same tab.",
+    "docs_render: handle GitHub '[!NOTE]/[!WARNING]/[!TIP]' callouts (58 pages show the raw marker).",
+    "docs_render: process [card]/[tab]/[accordion] markers inside accordion, tab and card bodies (affects /introduction/faqs and /build-on-omnichain/user-flows/withdrawal-deposit).",
+    "Render or strip the markdown in page descriptions (207 pages show raw **bold**).",
+    "Add shrink-0 and whitespace-nowrap to .doc-method so the badge doesn't wrap on mobile.",
+    "Optional: strip backticks from sidebar titles; serve or rewrite the /docs/llms.txt links and the /docs/sdks/hooks/orders link."
+  ],
+  "critical_code_review_comments": [
+    "docs_render.Renderer.__init__ sets self.spec = {} twice (a harmless duplicate).",
+    "In docs_render the nested-marker handling is not recursive: render_page parses markers only at the top level, and the bodies go through Renderer.block.",
+    "phase7.search scans every page in Python on each query, using an in-memory index that refreshes every 10 minutes. This is fine for 655 pages, but the 600s cache means a rebuild is not reflected right away.",
+    "In Docs.jsx, when the 404 page is shown the sidebar falls back to nav[0] (Home). This is acceptable.",
+    "The site-wide links use hardcoded docs paths in lib/links.js, Marketplace.jsx and Staking.jsx, and nothing checks them against /api/docs/nav. A small test checking that each link's path exists would have caught the 3 dead links."
+  ],
+  "updated_files": ["/app/backend/tests/test_phase7_docs_api.py", "/app/backend/tests/scan_docs_fidelity.py"],
+  "success_rate": {"backend": "100% (153/153 pytest); renderer fidelity about 91% of pages free of raw markers (58 '[!NOTE]' pages + 2 nested-marker pages)", "frontend": "~88% (core docs flows all pass; 3 dead site-wide docs links, 3 links open in a new tab, mobile badge wrap)"},
+  "seed_data_creation": "None. Read-only testing, no data created or modified.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run tests/scan_docs_fidelity.py (needs REACT_APP_BACKEND_URL; takes about 2 min) to rescan all 655 pages for raw markers and external links. My extra checks via Mongo looked for desc_md, gh_callout ([!NOTE]) and broken internal /docs links. To check site-wide links, compare every a[href^='/docs'] on each route against the paths from /api/docs/nav. /governance/:id takes the snapshot hash id, not the number, so /governance/10 showing 'not found' is expected. At 390px all Phase 1-6 routes and /marketplace/frogly have no overflow. The trading-fees 'Overview' tab pane contains only a lazy-loaded image, so it can look empty in a quick screenshot.",
+  "rca of the issue": "Dead links: the paths in links.js, Marketplace.jsx and Staking.jsx were written by hand and never checked against docs_meta navigation (the source no longer has /build-on-omnichain/evm-api/introduction). [!NOTE]: the CALLOUT regex only matches 'Note:'-style prefixes, not the GitHub '[!NOTE]' syntax used in the exports. Nested markers: render_page passes the accordion body to Renderer.block() rather than through the marker pipeline again."
+}

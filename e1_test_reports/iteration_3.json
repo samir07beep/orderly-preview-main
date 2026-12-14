@@ -1,0 +1,12 @@
+{"passed":10,"failed":0,"bugs":[],"action_items":[{"type":"note","detail":"JRN-31 check scanned header+footer anchors in DOM (11 internal routes all built, all external links target=_blank); mobile menu links share the same nav config and were not separately opened. Onboarding check initially failed due to a test-script text comparison issue (innerText vs textContent), fixed; not an app bug."}],"retest_needed":false,
+"checks":[
+{"criterion":"API campaigns/careers feeds","name":"test_tscheck_phase3.py","lane":"backend","status":"passed","evidence":"GET /api/campaigns 200 items>=1; GET /api/careers/jobs 200 items>=1; full suite 10 passed"},
+{"criterion":"Phase1-2 API regression","name":"test_tscheck_api.py+test_tscheck_phase2.py","lane":"backend","status":"passed","evidence":"all passed"},
+{"criterion":"JRN-31 no Coming soon links","name":"p3-no-coming-soon-links","lane":"browser","status":"passed","evidence":"11 internal routes, bad=[], external without _blank=[]"},
+{"criterion":"JRN-32 onboarding","name":"p3-onboarding","lane":"browser","status":"passed","evidence":"hero, paths, step 01, tier toggle volume<->ORDER staked"},
+{"criterion":"JRN-33 team","name":"p3-team","lane":"browser","status":"passed","evidence":"founders, investors, View Open Roles -> /careers"},
+{"criterion":"JRN-34 faq","name":"p3-faq","lane":"browser","status":"passed","evidence":"10 questions, answer expands"},
+{"criterion":"JRN-35 careers","name":"p3-careers","lane":"browser","status":"passed","evidence":"hero ok, 3 roles, Meet the team -> /team"},
+{"criterion":"JRN-36 campaigns","name":"p3-campaigns","lane":"browser","status":"passed","evidence":"Community cards; Official 'No campaigns yet'"},
+{"criterion":"JRN-37 brand","name":"p3-brand","lane":"browser","status":"passed","evidence":"/brand-assets/Orderly-V2.png 200 image/png 18918B; svg no 'woo'"},
+{"criterion":"JRN-38 mobile + regression","name":"p3-mobile-regression","lane":"browser","status":"passed","evidence":"overflow 0 on all 6 pages; /,/dashboard,/partners,/blog load"}]}

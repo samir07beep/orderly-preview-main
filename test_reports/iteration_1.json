@@ -1,0 +1,39 @@
+{
+  "summary": "First run on the Orderly clone, Phase 1. Backend: 15 of 15 pytest tests pass. They cover stats, markets, volume history, newsletter, upstream health and OpenAPI. JRN-4 was checked both ways. With an invalid upstream host, cached Mongo values come back with stale=true. With an empty cache, values are null and the home page and dashboard show '—' without crashing. The .env and the cache were restored afterwards. Frontend journeys JRN-1 to JRN-16 were checked at 1920px and 390px; the dashboard was also loaded at 390px. All acceptance criteria pass. Two mobile menu bugs were found and are not fixed.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "/api/volume/history", "issue": "The 'source' field is a hardcoded string ('GET https://api.orderly.org/...'). It does not follow ORDERLY_API_BASE. Cosmetic only."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "MobileMenu", "issue": "At the top of the page (scrollY=0) the open menu covers the header's close (X) button. The menu is fixed at top-[72px], but the header sits under the 56px announcement bar, so the button is at y=70-114. elementFromPoint on the button's center returns mobile-nav-builders. A real tap on the X does nothing, so the user cannot close the menu without picking a link.", "selector": "[data-testid='mobile-menu'], [data-testid='mobile-menu-toggle']", "priority": "HIGH"},
+      {"component": "MobileMenu", "issue": "The menu background is transparent (computed rgba(0,0,0,0)). The class bg-[#090610]/97 does not compile because 97 is not in Tailwind's default opacity scale. The page content behind shows through blurred, which looks smudged. Use bg-[#090610]/[0.97] or bg-[#090610]/95.", "selector": "[data-testid='mobile-menu']", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Dashboard when upstream data is empty", "issues": ["The markets table shows 'No markets found', which reads as if the search matched nothing; a 'Live data unavailable' message would be clearer.", "The volume chart shows 'Total in range: $0.00' with a blank plot, when '—' or an unavailable state would fit better."]},
+      {"screen": "Buy ORDER modal", "issues": ["Uniswap has no logo and shows a plain 'U' placeholder, while the other exchanges have logos."]},
+      {"screen": "Markets table", "issues": ["The first click on the Market (symbol) sort is descending (Z to A); ascending would be the usual default for a text column."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_orderly_api.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "MobileMenu.jsx: make sure the menu does not cover the header's close button. Either set the menu's top to the header's real bottom (announcement bar + header), or give the header a higher z-index than the menu (e.g. header z-50).",
+    "MobileMenu.jsx: change bg-[#090610]/97 to bg-[#090610]/[0.97] (or /95) so the background actually renders.",
+    "Optional: show an 'unavailable' state in MarketsTable and VolumeChart when the API returns stale=true with no data."
+  ],
+  "critical_code_review_comments": [
+    "server.py: cached() returns (None, None, True) during the 15s backoff when the key is not in memory, without checking Mongo. Today this is fine because the first failure loads from Mongo. It is still slightly fragile: if that Mongo read raises, the request returns 500.",
+    "server.py: @app.on_event is deprecated; prefer a lifespan handler (non-blocking)."
+  ],
+  "updated_files": ["/app/backend/tests/test_orderly_api.py"],
+  "success_rate": {"backend": "100%", "frontend": "~95% (all JRN acceptance criteria pass; 2 mobile menu bugs)"},
+  "test_credentials": "none - no auth",
+  "seed_data_creation": "None kept. Two newsletter emails were created (test_776c24650b@example.com, test_ui_4fb4e07e@example.com) and deleted by exact match. For JRN-4 the 6 upstream_cache docs were backed up to a temp collection, deleted by key, restored, and the temp collection was dropped. The backend now has ORDERLY_API_BASE=\"https://api.orderly.org\" again and the cache has refreshed.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run pytest /app/backend/tests/test_orderly_api.py with REACT_APP_BACKEND_URL exported; pytest.ini runs xdist. The mobile menu is an accordion with Builders expanded by default, so expand mobile-nav-traders before clicking mobile-nav-traders-dashboard. Re-check that the close toggle can be tapped at scrollY=0 (use page.mouse.click at its bounding box, because Playwright's click scrolls first and hides the bug).",
+  "rca of the issue": "Mobile close button: the menu is position:fixed with top:72px, which assumes the header starts at y=0. At scrollY=0 the sticky header starts at y=56, below the announcement bar, so its toggle (y 70-114) sits under the menu. Both have z-40 and the menu comes later in the DOM, so the menu is on top. Transparent background: the Tailwind opacity modifier /97 is not in the default scale, so no background class is generated."
+}

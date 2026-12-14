@@ -1,0 +1,14 @@
+{"passed": 9, "failed": 0, "retest_needed": true,
+"bugs": [],
+"action_items": [{"type":"note","severity":"low","detail":"p9-vaults-spark-detail flaky: first run 2/12 sparklines stuck after /api/vaults/{id}/chart 503 under concurrent load (upstream api-sv); all 12 charts return 200 via curl and rerun passed. Consider retry/backoff on chart fetch."}],
+"checks": [
+{"criterion":"JRN-95/97/98/100/101/102 API","name":"test_tscheck_phase9.py","lane":"backend","status":"passed","evidence":"5 passed: tx logs/internal-transactions match explorer.orderly.network item indices; stats lines sections + DAY/MONTH lines 200; deposits page2 differs; vault detail has lifetime_apy/share_price/gate_triggered; GET /api/accounts/total 1444860; GET /api/refresh/status last_run_at/next_run_at/results"},
+{"criterion":"JRN-95 tx tabs","name":"p9-tx-tabs","lane":"browser","status":"passed","evidence":"5 tabs visible; internal row, logs item, raw trace rendered for 0x1812545f..."},
+{"criterion":"JRN-96 address tabs","name":"p9-address-tabs","lane":"browser","status":"passed","evidence":"7 tabs + tx counter; Contract panel and Internal table render"},
+{"criterion":"JRN-97 charts & stats","name":"p9-charts-stats","lane":"browser","status":"passed","evidence":"accountsGrowth plot has points; MONTH switch redraws with points, no 'Chart unavailable'"},
+{"criterion":"JRN-98 explorer lists","name":"p9-explorer-lists","lane":"browser","status":"passed","evidence":"7 lists load rows (output roots container only); deposits + top accounts page 2 show different row 0. (First run used wrong URL /internal-transactions; route is /internal-txs - test error fixed)"},
+{"criterion":"JRN-99 auto refresh","name":"p9-explorer-autorefresh","lane":"browser","status":"passed","evidence":"latest blocks content and explorer-updated text changed within 25s without reload"},
+{"criterion":"JRN-100 vaults","name":"p9-vaults-spark-detail","lane":"browser","status":"flaky","evidence":"Run1: 10/12 vault-spark (chart 503s). Rerun: 12/12 sparklines; detail shows Lifetime APY, Share price, Withdrawal gate"},
+{"criterion":"JRN-101/102 live accounts","name":"p9-live-accounts","lane":"browser","status":"passed","evidence":"Home and /partners show 1.44M-range live number, no '1M+'"},
+{"criterion":"JRN-103 mobile + regression","name":"p9-mobile-regression","lane":"browser","status":"passed","evidence":"6 explorer pages at 390px scrollWidth<=viewport; /, /trade, /one, /docs/home, /board load"}
+]}

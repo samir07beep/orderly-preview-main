@@ -1,0 +1,43 @@
+{
+  "summary": "Phase 2 run on the Orderly clone. Backend: 31 of 31 pytest tests pass (16 new Phase 2 tests plus 15 Phase 1 regression tests). They cover partners, blog categories, featured, articles and detail, the 404 case, OpenAPI paths and seed integrity. The seed is idempotent: after a backend restart there are still 56 partners and 172 articles, with no duplicate slugs. JRN-17 to JRN-30 and REQ-50/56 were checked at 1920px; the three new pages and one article page were also checked at 390px. All acceptance criteria pass. Only minor issues were found.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "/api/partners, /api/blog/*", "issue": "Items include an '_id' key (the ObjectId as a string, via the Pydantic alias). It is serializable and harmless, but it exposes the Mongo id. Consider renaming it to 'id' or dropping it."},
+      {"endpoint": "/api/blog/articles?category=Foo", "issue": "An unknown category returns 200 with an empty list. /api/partners returns 400 for the same input, so the two endpoints are inconsistent."},
+      {"endpoint": "seed_content.py", "issue": "On every startup, delete_many removes any partner whose name is not in partners.json. This deletes data on startup; it is fine for a seed-owned collection but worth knowing. It also matches on name only, while the upsert matches on name+category."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Partner X Layer logo", "issue": "/images/logos/xlayer.jpg does not exist in frontend/public/images/logos. The request returns the SPA HTML, so the card falls back to the 'XL' initials circle. The fallback works, but the asset is missing.", "selector": "[data-testid='partner-logo-x-layer']", "priority": "LOW"},
+      {"component": "ArticleCard testids", "issue": "Child testids 'article-card-date', 'article-card-title' and 'article-card-read-time' share the 'article-card-<slug>' prefix. Any [data-testid^='article-card-'] query returns 24 nodes for 6 cards, and a real slug like 'date' would collide. Rename them, e.g. 'article-meta-date'.", "selector": "[data-testid^='article-card-']", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Partners tab or page switch", "issue": "Old cards stay on screen until the new response arrives, because res is not cleared and no loading state is shown. Tab and page are also not kept in the URL, so a refresh or the back button loses them (Blog does keep them in the URL).", "affected_selectors": ["[data-testid='partners-grid']"]}
+    ],
+    "design_issues": [
+      {"screen": "/perp-anything hero", "issues": ["The ™ glyph floats far to the right at the height of the 'PERP' line, not tucked after 'ANYTHING'.", "The per-letter animated spans make innerText read 'P E R P ...'. Add aria-label='PERP ANYTHING™' to the h1 for screen readers."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_phase2_content_api.py", "/app/backend/tests/test_orderly_api.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Add the missing /frontend/public/images/logos/xlayer.jpg, or set the X Layer logo to null.",
+    "Rename the ArticleCard child testids so they don't collide with the article-card-<slug> prefix.",
+    "Optional: show a skeleton or clear results on Partners tab/page change, and keep tab and page in the URL.",
+    "Optional: return 400 for an unknown blog category, to match /api/partners.",
+    "Optional: add aria-label to the Perp hero h1 and fix the ™ placement."
+  ],
+  "critical_code_review_comments": [
+    "The TheMath formula is correct: fee = 30·V·0.00015, liq = 30·V·vol·0.006, payback = ceil(25000/(total/30)). Defaults match the spec ($2,790 / $2,250 / $540 / ~269 days).",
+    "Blog search uses re.escape on the query, so it is regex-injection safe; '$ORDER' searches work.",
+    "Article body_html is rendered with dangerouslySetInnerHTML. All 172 bodies were scanned: no <script> tags or onerror attributes. The content is seed-only, so the risk is acceptable."
+  ],
+  "updated_files": ["/app/backend/tests/test_phase2_content_api.py"],
+  "success_rate": {"backend": "100% (31/31)", "frontend": "100% of JRN-17..30 acceptance checks passed; minor issues only"},
+  "seed_data_creation": "None created. Content seed was only verified read-only, plus one backend restart to check idempotency.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Verified: perp stats equal home stats ($200.34B, 145 markets = /api/markets rows length). Ticker symbols map to PERP_<X>_USDC or PERP_<X>_USDC_mythos rows, and all 24 ticker prices are within 1% of mark_price. Ticker colors: negative rgb(255,99,144), positive rgb(29,246,181). Deal section numbers animate in on scroll (they show 0% until in view). FAQ is single-open (9 items). Partners counts are 56/30/15/11 and the Product tab hides pagination (1 page). Robinhood Chain shows the ETH initials on Ecosystem page 2. Blog has 172 articles, 29 pages, and page 29 has 4 articles. The featured carousel does not autoplay and wraps around. Blog keeps category, page and q in the URL. The browser tool mangles f-string screenshot paths, so use literal paths. Run pytest without '-p no:xdist' because pytest.ini uses -n.",
+  "test_credentials": "none - no auth"
+}
