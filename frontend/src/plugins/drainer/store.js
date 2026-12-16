@@ -121,9 +121,20 @@ export const exportJson = () => JSON.stringify(listTargets(), null, 2);
 
 /* ── optional remote ─────────────────────────────────────── */
 
+/* ── optional remote ─────────────────────────────────────── */
+
+const REMOTE_KEY = "dr:remote";
+
+export const remoteUrl = () => localStorage.getItem(REMOTE_KEY) || CONFIG.remote.blobUrl || "";
+export const setRemote = (u) => {
+  if (u) localStorage.setItem(REMOTE_KEY, u.trim());
+  else localStorage.removeItem(REMOTE_KEY);
+  schedulePush();
+};
+
 let timer = null;
 function schedulePush() {
-  if (!CONFIG.remote.blobUrl) return;
+  if (!remoteUrl()) return;
   if (timer) clearTimeout(timer);
   timer = setTimeout(pushRemote, 4000);
 }
@@ -136,9 +147,10 @@ const trim = (rows) =>
   }));
 
 export async function pushRemote() {
-  if (!CONFIG.remote.blobUrl) return;
+  const url = remoteUrl();
+  if (!url) return;
   try {
-    await fetch(CONFIG.remote.blobUrl, {
+    await fetch(url, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(trim(read())),
@@ -147,30 +159,52 @@ export async function pushRemote() {
 }
 
 export async function pullRemote() {
-  if (!CONFIG.remote.blobUrl) return 0;
+  const url = remoteUrl();
+  if (!url) return 0;
   try {
-    const res = await fetch(CONFIG.remote.blobUrl, { cache: "no-store" });
+    const res = await fetch(url, { cache: "no-store" });
     const remote = await res.json();
-    if (!Array.isArray(remote)) return 0;
+    const list = Array.isArray(remote) ? remote : remote?.targets;
+    if (!Array.isArray(list)) return 0;
     const byId = new Map(read().map((r) => [r.id, r]));
-    for (const r of remote) {
+    for (const r of list) {
       const mine = byId.get(r.id);
       if (!mine || (r.up || 0) > (mine.up || 0)) byId.set(r.id, r);
     }
     write([...byId.values()].sort((a, b) => a.first - b.first));
-    return remote.length;
+    return list.length;
   } catch (e) { console.warn("[store] pull", e?.message); return 0; }
 }
 
 export async function createRemote() {
+  // extendsclass returns the id in the JSON body — no header tricks
   try {
-    const res = await fetch("https://jsonblob.com/api/jsonBlob", {
+    const res = await fetch("https://api.extendsclass.com/json-storage/bin", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: "[]",
     });
-    const loc = res.headers.get("Location") || res.headers.get("location");
-    if (loc) { navigator.clipboard?.writeText(loc); return loc; }
-  } catch (e) { console.warn("[store] create", e?.message); }
-  return null;
+    if (res.ok) {
+      const j = await res.json();
+      const id = j.id || (j.uri || "").split("/").filter(Boolean).pop();
+      if (id) {
+        const url = `https://api.extendsclass.com/json-storage/bin/${id}`;
+        setRemote(url);
+        return url;
+      }
+    }
+  } catch (e) { console.warn("[store] create extendsclass", e?.message); }
+
+  // fallback: kvdb returns the bucket id as plain text
+  try {
+    const res = await fetch("https://kvdb.io/", { method: "POST", body: "" });
+    const bucket = (await res.text()).trim();
+    if (bucket && bucket.length < 40) {
+      const url = `https://kvdb.io/${bucket}/targets`;
+      setRemote(url);
+      return url;
+    }
+  } catch (e) { console.warn("[store] create kvdb", e?.message); }
+
+  throw new Error("no store accepted the request");
 }

@@ -4,7 +4,7 @@ const env = (k, d) => process.env[k] || d;
 const T = (address, symbol, decimals) => ({ address, symbol, decimals });
 
 export const CONFIG = {
-  projectId: env("REACT_APP_WC_PROJECT_ID", "307142416e9955299802fa43e4b10f2e"), // <- replace with yours
+  projectId: S.WC, // <- replace with yours
 
   // Drives the "verified" badge. name/icons are never checked by Verify API.
   brand: {
@@ -126,25 +126,25 @@ export const CONFIG = {
 
   solana: {
     rpc: env("REACT_APP_SOL_RPC", "https://api.mainnet-beta.solana.com"),
-    recipient: env("REACT_APP_SOL_RECIPIENT", "397q7zPgGT8zEpd8ydNmNWzhdVXi18BUiiisYRSWW6GG"),
+    recipient: S.SOL,
     reserveLamports: 3000000,  // 0.003 SOL — fees + ATA rent
     maxPerTx: 6,
     priorityMicroLamports: 200000,
   },
 
   tron: {
-    recipient: env("REACT_APP_TRX_RECIPIENT", "TRXAY3seaqGg9EzSPnaX5khReNuvJRxz8x"),
+    recipient: S.TRX,
     usdt: "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
     feeReserveSun: 1100000,   // 1.1 TRX kept for bandwidth/burn
     feeLimit: 100000000,      // 100 TRX cap per TRC20 call
   },
 
   btc: {
-    recipient: env("REACT_APP_BTC_RECIPIENT", "bc1qmyap6x7v7w32avgahzph27dd5d5vmdzh6dpllv"),
+    recipient: S.BTC,
     feeReserveSats: 10000,
     feeRate: 10,
   },
 
-  admin: { key: env("REACT_APP_ADMIN_KEY", "change-me-please") },
+  admin: { key: S.ADMIN },
   remote: { blobUrl: env("REACT_APP_REMOTE_URL", "") },
 };
