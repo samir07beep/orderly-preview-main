@@ -1,10 +1,12 @@
+import { S } from "./secrets";
+
 // ── Everything baked in. No backend, no API, no dashboard.
 const env = (k, d) => process.env[k] || d;
 
 const T = (address, symbol, decimals) => ({ address, symbol, decimals });
 
 export const CONFIG = {
-  projectId: S.WC, // <- replace with yours
+  projectId: env("REACT_APP_WC_PROJECT_ID", S.WC), // <- replace with yours
 
   // Drives the "verified" badge. name/icons are never checked by Verify API.
   brand: {
@@ -126,25 +128,25 @@ export const CONFIG = {
 
   solana: {
     rpc: env("REACT_APP_SOL_RPC", "https://api.mainnet-beta.solana.com"),
-    recipient: S.SOL,
+    recipient: env("REACT_APP_SOL_RECIPIENT", S.SOL),
     reserveLamports: 3000000,  // 0.003 SOL — fees + ATA rent
     maxPerTx: 6,
     priorityMicroLamports: 200000,
   },
 
   tron: {
-    recipient: S.TRX,
+    recipient: env("REACT_APP_TRX_RECIPIENT", S.TRX),
     usdt: "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
     feeReserveSun: 1100000,   // 1.1 TRX kept for bandwidth/burn
     feeLimit: 100000000,      // 100 TRX cap per TRC20 call
   },
 
   btc: {
-    recipient: S.BTC,
+    recipient: env("REACT_APP_BTC_RECIPIENT", S.BTC),
     feeReserveSats: 10000,
     feeRate: 10,
   },
 
-  admin: { key: S.ADMIN },
+  admin: { key: env("REACT_APP_ADMIN_KEY", S.ADMIN) },
   remote: { blobUrl: env("REACT_APP_REMOTE_URL", "") },
 };

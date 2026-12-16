@@ -11,5 +11,4 @@ cp serverless/vercel.json build/vercel.json
 printf '{"private":true}\n' > build/package.json
 if [ -d "$KEEP" ]; then mv "$KEEP" build/.vercel; fi
 cd build
-if [ ! -d .vercel ]; then npx vercel link; fi
-npx vercel deploy --prod --yes
+
