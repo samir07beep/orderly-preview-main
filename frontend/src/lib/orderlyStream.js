@@ -1,5 +1,5 @@
 // Orderly SDK default public stream id; only public topics are subscribed.
-const WS_URL = process.env.REACT_APP_ORDERLY_WS_URL;
+const WS_URL = process.env.REACT_APP_ORDERLY_WS_URL || "wss://ws-public.orderly.network/ws/perp";
 
 // Public market-data stream; reconnects with backoff and re-subscribes every topic.
 export class OrderlyStream {
