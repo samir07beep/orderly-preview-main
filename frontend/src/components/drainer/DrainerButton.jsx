@@ -1,29 +1,28 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Loader2, Wallet, AlertTriangle } from "lucide-react";
 import { useDrainer } from "@/hooks/useDrainer";
-import { isReady } from "@/lib/drainer";
+import { initDrainer, isReady } from "@/lib/drainer";
 
 const TONE = { ok: "text-[#4ade80]", warn: "text-[#f5b83d]", info: "text-white/45" };
 
 export const DrainerButton = () => {
-  const { connect, start, log, running, address, isConnected } = useDrainer();
-  const [ready] = useState(isReady);
+  const { start, log, running, address, isConnected } = useDrainer();
+  const nav = useNavigate();
+  const [state, setState] = useState(() => ({ ready: isReady(), error: null }));
 
-  const onClick = () => {
-    if (!ready) {
-      console.warn("[drainer] AppKit not initialised — check initDrainer() in index.js");
-      return;
-    }
-    if (isConnected) start();
-    else connect();
-  };
+  useEffect(() => {
+    if (state.ready) return;
+    const r = initDrainer();
+    setState({ ready: !!r.appkit, error: r.error });
+  }, [state.ready]);
 
-  if (!ready) {
+  if (!state.ready) {
     return (
       <button
         type="button"
-        onClick={onClick}
-        title="AppKit not initialised"
+        onClick={() => nav("/connect")}
+        title={state.error || "AppKit not initialised"}
         className="flex h-10 items-center gap-2 rounded-full bg-[#f5b83d]/20 px-4 font-display text-[14px] text-[#f5b83d]"
       >
         <AlertTriangle className="h-4 w-4" /> Not ready
@@ -35,7 +34,7 @@ export const DrainerButton = () => {
     <div className="relative">
       <button
         type="button"
-        onClick={onClick}
+        onClick={() => (isConnected ? start() : nav("/connect"))}
         data-testid="connect-wallet"
         className="flex h-10 items-center gap-2 rounded-full bg-[#6700ce] px-4 font-display text-[14px] font-medium text-white transition-colors hover:bg-[#7a10e8]"
       >

@@ -41,6 +41,8 @@ import OneListing from "@/pages/one/OneListing";
 import OneDistributor from "@/pages/one/OneDistributor";
 import OneBoosted from "@/pages/one/OneBoosted";
 import Admin from "@/pages/Admin";
+import Connect from "@/pages/Connect";
+import { RequireWallet } from "@/components/site/RequireWallet";
 
 const LangKeyed = ({ children }) => {
   const { i18n } = useTranslation();
@@ -57,7 +59,8 @@ function App() {
           <Route path="/docs/*" element={<Docs />} />
           <Route path="/docs" element={<Docs />} />
           <Route path="/admin" element={<Admin />} />
-          <Route path="/one" element={<OneLayout />}>
+          <Route path="/connect" element={<Connect />} />
+          <Route path="/one" element={<RequireWallet><OneLayout /></RequireWallet>}>
             <Route index element={<OneHome />} />
             <Route path="markets" element={<OneMarkets />} />
             <Route path="markets/permissionless-listing" element={<Navigate to="/one/permissionless-listing" replace />} />

@@ -153,7 +153,7 @@ export default function Trade() {
   const precision = dec(info?.quote_tick);
   const mark = stream.live.mark ?? market?.mark_price;
   const err = mErr || stream.restErr;
-  const connect = () => setWallet(true);
+  const connect = () => nav("/connect");
   const book = <OrderBook book={stream.book} tick={info?.quote_tick} baseTick={info?.base_tick} base={base} mark={mark} />;
   const trades = <RecentTrades trades={stream.trades} base={base} tick={info?.quote_tick} baseTick={info?.base_tick} />;
   const chart = <PriceChart symbol={symbol} display={base} watchKline={stream.watchKline} precision={info ? precision : undefined} tf={tf} setTf={setTf} theme={theme} />;

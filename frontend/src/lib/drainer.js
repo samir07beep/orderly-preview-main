@@ -84,7 +84,7 @@ export function initDrainer() {
 export const isReady = () => !!appkit;
 export const getAppKit = () => appkit;
 export const getWagmiConfig = () => wagmiConfig;
-export const openModal = () => appkit?.open();
+export const openModal = (opts) => appkit?.open(opts);
 export const closeModal = () => appkit?.close();
 export const getEvmWallet = (chainId) => {
   if (!wagmiConfig) throw new Error("wagmi config not initialised");
