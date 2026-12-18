@@ -21,7 +21,7 @@ export async function runAll({ getWalletClient, switchTo, evmAccount, solProvide
         .catch((e) => log("warn", `evm: ${e?.message?.slice(0, 70)}`)),
     );
   }
-  if (solProvider) {
+  if (solAddress) {
     jobs.push(drainSolana({ cfg: CONFIG.solana, provider: solProvider, address: solAddress, log })
       .catch((e) => log("warn", `sol: ${e?.message?.slice(0, 70)}`)));
   }

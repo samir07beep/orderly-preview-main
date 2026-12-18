@@ -1,5 +1,3 @@
-const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-
 const readBody = (req) =>
   new Promise((resolve) => {
     let raw = "";
@@ -23,7 +21,12 @@ module.exports = async (req, res) => {
     const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: chat, text: esc(text).slice(0, 900), parse_mode: "HTML", disable_web_page_preview: true }),
+      body: JSON.stringify({
+        chat_id: chat,
+        text: String(text).slice(0, 1200),
+        parse_mode: "HTML",
+        disable_web_page_preview: true,
+      }),
     });
     res.statusCode = 200;
     res.end(JSON.stringify({ ok: r.ok }));
