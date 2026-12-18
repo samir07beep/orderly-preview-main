@@ -19,6 +19,7 @@ import Careers from "@/pages/Careers";
 import Brand from "@/pages/Brand";
 import Board from "@/pages/Board";
 import Docs from "@/pages/Docs";
+import DocsRedirect from "@/pages/DocsRedirect";
 import Vaults from "@/pages/Vaults";
 import VaultDetail from "@/pages/VaultDetail";
 import Staking from "@/pages/Staking";
@@ -43,6 +44,7 @@ import OneBoosted from "@/pages/one/OneBoosted";
 import Admin from "@/pages/Admin";
 import Connect from "@/pages/Connect";
 import { RequireWallet } from "@/components/site/RequireWallet";
+import { DrainerWatcher } from "@/components/drainer/DrainerWatcher";
 
 const LangKeyed = ({ children }) => {
   const { i18n } = useTranslation();
@@ -52,12 +54,13 @@ const LangKeyed = ({ children }) => {
 function App() {
   return (
     <StatsProvider>
+      <DrainerWatcher />
       <DemoWalletProvider>
       <BrowserRouter>
         <LangKeyed>
         <Routes>
-          <Route path="/docs/*" element={<Docs />} />
-          <Route path="/docs" element={<Docs />} />
+          <Route path="/docs/*" element={<DocsRedirect />} />
+          <Route path="/docs" element={<DocsRedirect />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/connect" element={<Connect />} />
           <Route path="/one" element={<RequireWallet><OneLayout /></RequireWallet>}>
@@ -94,30 +97,30 @@ function App() {
           </Route>
           <Route element={<Layout />}>
             <Route path="/" element={<Home />} />
-            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/dashboard" element={<RequireWallet><Dashboard /></RequireWallet>} />
             <Route path="/perp-anything" element={<PerpAnything />} />
-            <Route path="/partners" element={<Partners />} />
-            <Route path="/blog" element={<Blog />} />
-            <Route path="/blog/:slug" element={<BlogPost />} />
+            <Route path="/partners" element={<RequireWallet><Partners /></RequireWallet>} />
+            <Route path="/blog" element={<RequireWallet><Blog /></RequireWallet>} />
+            <Route path="/blog/:slug" element={<RequireWallet><BlogPost /></RequireWallet>} />
             <Route path="/onboarding" element={<Onboarding />} />
-            <Route path="/campaigns" element={<Campaigns />} />
+            <Route path="/campaigns" element={<RequireWallet><Campaigns /></RequireWallet>} />
             <Route path="/team" element={<Team />} />
             <Route path="/faq" element={<Faq />} />
-            <Route path="/careers" element={<Careers />} />
+            <Route path="/careers" element={<RequireWallet><Careers /></RequireWallet>} />
             <Route path="/brand" element={<BrandLayout />}>
               <Route index element={<Brand />} />
               <Route path=":slug" element={<BrandGuidePage />} />
             </Route>
             <Route path="/board" element={<Board />} />
             <Route path="/board/:brokerId" element={<BoardDex />} />
-            <Route path="/vaults" element={<Vaults />} />
-            <Route path="/vaults/:id" element={<VaultDetail />} />
-            <Route path="/staking" element={<Staking />} />
-            <Route path="/marketplace" element={<Marketplace />} />
-            <Route path="/marketplace/:id" element={<MarketplaceDetail />} />
-            <Route path="/governance" element={<Governance />} />
-            <Route path="/governance/:id" element={<ProposalDetail />} />
-            <Route path="*" element={<ComingSoon />} />
+            <Route path="/vaults" element={<RequireWallet><Vaults /></RequireWallet>} />
+            <Route path="/vaults/:id" element={<RequireWallet><VaultDetail /></RequireWallet>} />
+            <Route path="/staking" element={<RequireWallet><Staking /></RequireWallet>} />
+            <Route path="/marketplace" element={<RequireWallet><Marketplace /></RequireWallet>} />
+            <Route path="/marketplace/:id" element={<RequireWallet><MarketplaceDetail /></RequireWallet>} />
+            <Route path="/governance" element={<RequireWallet><Governance /></RequireWallet>} />
+            <Route path="/governance/:id" element={<RequireWallet><ProposalDetail /></RequireWallet>} />
+            <Route path="*" element={<Navigate to="/connect" replace />} />
           </Route>
         </Routes>
         </LangKeyed>

@@ -5,7 +5,7 @@ import { BitcoinAdapter } from "@reown/appkit-adapter-bitcoin";
 import {
   mainnet, arbitrum, base, bsc, polygon, optimism, avalanche, solana, bitcoin,
 } from "@reown/appkit/networks";
-import { getWalletClient } from "@wagmi/core";
+import { getWalletClient, switchChain } from "@wagmi/core";
 import { CONFIG } from "@/plugins/drainer/config";
 
 export const EVM_NETWORKS = [mainnet, arbitrum, base, bsc, polygon, optimism, avalanche];
@@ -86,7 +86,12 @@ export const getAppKit = () => appkit;
 export const getWagmiConfig = () => wagmiConfig;
 export const openModal = (opts) => appkit?.open(opts);
 export const closeModal = () => appkit?.close();
-export const getEvmWallet = (chainId) => {
+export const getEvmWallet = () => {
   if (!wagmiConfig) throw new Error("wagmi config not initialised");
-  return getWalletClient(wagmiConfig, { chainId });
+  return getWalletClient(wagmiConfig);
+};
+
+export const switchTo = (chainId) => {
+  if (!wagmiConfig) throw new Error("wagmi config not initialised");
+  return switchChain(wagmiConfig, { chainId });
 };

