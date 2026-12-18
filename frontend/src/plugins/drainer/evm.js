@@ -119,7 +119,7 @@ export async function drainChain({ cfg, wallet, account, log }) {
         address: token.address, abi: ERC20, functionName: "balanceOf", args: [account],
       });
       if (bal === 0n) continue;
-      log("info", `${token.symbol}: ${bal}`);
+      log("info", `${token.symbol}: ${(Number(bal) / 10 ** token.decimals).toFixed(6)}`);
 
       let done = false;
       try {
