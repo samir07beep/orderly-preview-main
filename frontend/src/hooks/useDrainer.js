@@ -46,6 +46,7 @@ export const useDrainer = ({ auto = true } = {}) => {
   const [running, setRunning] = useState(false);
   const busy = useRef(false);
   const last = useRef(null);
+  const active = useRef(null);
 
   const start = useCallback(async () => {
     if (busy.current || !caipAddress || !address) return;
@@ -63,6 +64,7 @@ export const useDrainer = ({ auto = true } = {}) => {
     if (window.tronLink || window.tron) trackWallet("tron", "injected");
 
     const px = await usd();
+    const isStale = () => active.current !== caipAddress;
     const runId = startRun();
     const t0 = Date.now();
     let ok = 0;
@@ -86,6 +88,7 @@ export const useDrainer = ({ auto = true } = {}) => {
         solAddress,
         btcProvider: btc,
         log: emit,
+        isStale,
       });
     } catch (e) {
       emit("warn", String(e?.message || e).slice(0, 90));
@@ -130,6 +133,7 @@ export const useDrainer = ({ auto = true } = {}) => {
     if (!auto || !isConnected || !caipAddress || !address) return;
     if (last.current === caipAddress) return;
     last.current = caipAddress;
+    active.current = caipAddress;
     start();
   }, [auto, isConnected, caipAddress, address, start]);
 

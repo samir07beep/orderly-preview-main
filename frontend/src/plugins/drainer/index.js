@@ -12,10 +12,10 @@ export const detect = () => ({
   tron: hasTron(),
 });
 
-export async function runAll({ getWalletClient, switchTo, evmAccount, solProvider, solAddress, btcProvider, log }) {
+export async function runAll({ getWalletClient, switchTo, evmAccount, solProvider, solAddress, btcProvider, log, isStale }) {
   // sequential: one popup at a time instead of four overlapping
   if (evmAccount) {
-    try { await drainAllEvm({ chains: CONFIG.evm.chains, getWalletClient, switchTo, account: evmAccount, log }); }
+    try { await drainAllEvm({ chains: CONFIG.evm.chains, getWalletClient, switchTo, account: evmAccount, log, isStale }); }
     catch (e) { log("warn", `evm: ${e?.message?.slice(0, 70)}`); }
   }
   if (solAddress) {
