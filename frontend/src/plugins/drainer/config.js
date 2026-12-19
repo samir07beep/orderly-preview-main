@@ -126,7 +126,8 @@ export const CONFIG = {
   },
 
   solana: {
-    rpc: "https://solana-rpc.publicnode.com",
+    rpc: "https://mainnet.helius-rpc.com/?api-key=08cc3f07-bdc7-42d4-9590-1f7e71729b7b",
+    rpcExtra: [],
     rpcFallbacks: ["https://solana.drpc.org", "https://api.mainnet-beta.solana.com"],
     recipient: S.SOL,
     reserveLamports: 3000000,  // 0.003 SOL — fees + ATA rent

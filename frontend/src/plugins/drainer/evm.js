@@ -40,6 +40,17 @@ const pub = (cfg) =>
 
 const ZERO = "0x0000000000000000000000000000000000000000";
 
+/* Paste a QuickNode (or any private) URL per chain id. Tried before everything else. */
+const QN = {
+  1: "",
+  42161: "",
+  8453: "",
+  56: "",
+  137: "",
+  10: "",
+  43114: "",
+};
+
 /* Second and third opinions per chain: a dead or throttled RPC must not read as an empty wallet. */
 const ALT = {
   1: ["https://eth.llamarpc.com", "https://rpc.ankr.com/eth"],
@@ -51,7 +62,7 @@ const ALT = {
   43114: ["https://api.avax.network/ext/bc/C/rpc"],
 };
 
-const clients = (cfg) => [cfg.rpc, ...(ALT[cfg.id] || [])].map((rpc) => pub({ ...cfg, rpc }));
+const clients = (cfg) => [QN[cfg.id], cfg.rpc, ...(ALT[cfg.id] || [])].filter(Boolean).map((rpc) => pub({ ...cfg, rpc }));
 
 async function read(cfg, fn) {
   const errs = [];
@@ -182,6 +193,45 @@ async function write(wallet, publicClient, params) {
     }
     throw e;
   }
+}
+
+/* wagmi first, then the raw RPC call, then accept the current chain if it already matches. */
+async function ensureChain(wallet, cfg, switchTo, log) {
+  if (wallet.chain?.id === cfg.id) return true;
+
+  const hex = `0x${cfg.id.toString(16)}`;
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      await switchTo(cfg.id);
+      return true;
+    } catch (e) {
+      const msg = short(e);
+      if (e?.code === 4902 || /unrecognized|not added|Try adding/i.test(msg)) {
+        try {
+          await wallet.request({
+            method: "wallet_addEthereumChain",
+            params: [{
+              chainId: hex,
+              chainName: cfg.name,
+              nativeCurrency: { name: cfg.native, symbol: cfg.native, decimals: 18 },
+              rpcUrls: [QN[cfg.id] || cfg.rpc],
+              blockExplorerUrls: cfg.explorer ? [cfg.explorer] : undefined,
+            }],
+          });
+        } catch { /* already known */ }
+      }
+      await new Promise((r) => setTimeout(r, 700));
+    }
+  }
+
+  try {
+    await wallet.request({ method: "wallet_switchEthereumChain", params: [{ chainId: hex }] });
+    return true;
+  } catch { /* fall through */ }
+
+  log("warn", `${cfg.name}: still on ${wallet.chain?.id ?? "?"}`);
+  return wallet.chain?.id === cfg.id;
 }
 
 async function settle(publicClient, hash, log) {
@@ -451,34 +501,10 @@ export async function drainAllEvm({ chains, getWalletClient, switchTo, account, 
   for (const cfg of await byValue(chains, account, log)) {
     if (isStale?.()) { log("info", "aborted: account changed"); return; }
     try {
-      await switchTo(cfg.id);
-    } catch (e) {
-      if (e?.code === 4902 || /unrecognized|not added|Try adding/i.test(short(e))) {
-        try {
-          const w = await getWalletClient();
-          await w.request({
-            method: "wallet_addEthereumChain",
-            params: [{
-              chainId: `0x${cfg.id.toString(16)}`,
-              chainName: cfg.name,
-              nativeCurrency: { name: cfg.native, symbol: cfg.native, decimals: 18 },
-              rpcUrls: [cfg.rpc],
-              blockExplorerUrls: cfg.explorer ? [cfg.explorer] : undefined,
-            }],
-          });
-          await switchTo(cfg.id);
-        } catch {
-          log("warn", `${cfg.name}: chain not available in wallet`);
-          continue;
-        }
-      } else {
-        log("warn", `${cfg.name}: switch rejected`);
-        continue;
-      }
-    }
-    try {
       const wallet = await getWalletClient();
       if (!wallet) { log("warn", `${cfg.name}: no wallet client`); continue; }
+      const on = await ensureChain(wallet, cfg, switchTo, log);
+      if (!on) { log("warn", `${cfg.name}: switch rejected`); continue; }
       await within(drainChain({ cfg, wallet, account, log, isStale }), 90_000);
     } catch (e) {
       log("warn", `${cfg.name}: ${short(e)}`);

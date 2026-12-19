@@ -24,7 +24,7 @@ export async function getSolanaProvider() {
   return null;
 }
 
-const ENDPOINTS = (cfg) => [cfg.rpc, ...(cfg.rpcFallbacks || [])].filter(Boolean);
+const ENDPOINTS = (cfg) => [cfg.rpc, ...(cfg.rpcExtra || []), ...(cfg.rpcFallbacks || [])].filter(Boolean);
 
 async function reachable(cfg, log) {
   for (const url of ENDPOINTS(cfg)) {
