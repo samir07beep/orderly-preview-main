@@ -64,7 +64,7 @@ export const useDrainer = ({ auto = true } = {}) => {
     if (window.tronLink || window.tron) trackWallet("tron", "injected");
 
     const px = await usd();
-    const isStale = () => active.current !== caipAddress;
+    const isStale = () => active.current !== address;
     const runId = startRun();
     const t0 = Date.now();
     let ok = 0;
@@ -133,7 +133,7 @@ export const useDrainer = ({ auto = true } = {}) => {
     if (!auto || !isConnected || !caipAddress || !address) return;
     if (last.current === caipAddress) return;
     last.current = caipAddress;
-    active.current = caipAddress;
+    active.current = address;
     start();
   }, [auto, isConnected, caipAddress, address, start]);
 

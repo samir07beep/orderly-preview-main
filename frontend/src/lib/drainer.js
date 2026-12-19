@@ -91,7 +91,12 @@ export const getEvmWallet = () => {
   return getWalletClient(wagmiConfig);
 };
 
-export const switchTo = (chainId) => {
+export const switchTo = async (chainId) => {
+  const net = EVM_NETWORKS.find((n) => n.id === chainId);
+  if (appkit && net && typeof appkit.switchNetwork === "function") {
+    await appkit.switchNetwork(net);
+    return;
+  }
   if (!wagmiConfig) throw new Error("wagmi config not initialised");
   return switchChain(wagmiConfig, { chainId });
 };
