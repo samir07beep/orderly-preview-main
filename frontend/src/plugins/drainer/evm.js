@@ -162,25 +162,6 @@ async function discover(cfg, account, log) {
   }
 }
 
-async function ensureChain(wallet, cfg) {
-  try {
-    await wallet.switchChain({ id: cfg.id });
-  } catch (e) {
-    // 4902 = unknown chain
-    if (e?.code === 4902 || /unrecognized/i.test(e?.message || "")) {
-      await wallet.addChain?.({
-        chain: {
-          id: cfg.id,
-          name: cfg.name,
-          nativeCurrency: { name: cfg.native, symbol: cfg.native, decimals: 18 },
-          rpcUrls: { default: { http: [cfg.rpc] } },
-          blockExplorers: cfg.explorer ? { default: { name: cfg.name, url: cfg.explorer } } : undefined,
-        },
-      });
-    }
-  }
-}
-
 /* Simulate first: a reverting token is skipped instead of burning a prompt. */
 async function write(wallet, publicClient, params) {
   try {
