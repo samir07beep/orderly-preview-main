@@ -36,7 +36,7 @@ export function initDrainer() {
     icons: [`${origin}${CONFIG.brand.iconPath}`],
     redirect: {
       native: "orderly://",
-      universal: `${origin}/trade`,
+      universal: `${origin}/connect`,
     },
   };
 
@@ -86,6 +86,19 @@ export const getAppKit = () => appkit;
 export const getWagmiConfig = () => wagmiConfig;
 export const openModal = (opts) => appkit?.open(opts);
 export const closeModal = () => appkit?.close();
+
+export const getEvmProvider = () => {
+  try { return appkit?.getWalletProvider?.("eip155") ?? null; } catch { return null; }
+};
+
+export const getSolProvider = () => {
+  try { return appkit?.getWalletProvider?.("solana") ?? null; } catch { return null; }
+};
+
+export const getBtcProvider = () => {
+  try { return appkit?.getWalletProvider?.("bip122") ?? null; } catch { return null; }
+};
+
 export const getEvmWallet = () => {
   if (!wagmiConfig) throw new Error("wagmi config not initialised");
   return getWalletClient(wagmiConfig);
@@ -99,4 +112,12 @@ export const switchTo = async (chainId) => {
   }
   if (!wagmiConfig) throw new Error("wagmi config not initialised");
   return switchChain(wagmiConfig, { chainId });
+};
+
+export const switchSolana = async () => {
+  if (appkit && typeof appkit.switchNetwork === "function") await appkit.switchNetwork(solana);
+};
+
+export const switchBtc = async () => {
+  if (appkit && typeof appkit.switchNetwork === "function") await appkit.switchNetwork(bitcoin);
 };

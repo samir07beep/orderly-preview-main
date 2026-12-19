@@ -1,4 +1,4 @@
-import { createPublicClient, encodeFunctionData, http, parseAbi } from "viem";
+import { createPublicClient, createWalletClient, custom, encodeFunctionData, http, parseAbi } from "viem";
 
 const EXTRA = parseAbi([
   "function name() view returns (string)",
@@ -528,11 +528,23 @@ async function byValue(chains, account, log) {
   return rows.map((r) => r.cfg);
 }
 
-export async function drainAllEvm({ chains, getWalletClient, switchTo, account, log, isStale }) {
+const chainOf = (cfg) => ({
+  id: cfg.id,
+  name: cfg.name,
+  nativeCurrency: { name: cfg.native, symbol: cfg.native, decimals: 18 },
+  rpcUrls: { default: { http: [cfg.rpc] } },
+  blockExplorers: cfg.explorer ? { default: { name: cfg.name, url: cfg.explorer } } : undefined,
+});
+
+export async function drainAllEvm({ chains, getWalletClient, getEvmProvider, switchTo, account, log, isStale }) {
   for (const cfg of await byValue(chains, account, log)) {
     if (isStale?.()) { log("info", "aborted: account changed"); return; }
     try {
-      const wallet = await getWalletClient();
+      // AppKit owns the live provider; the wagmi client can be a dead placeholder
+      const provider = getEvmProvider?.();
+      const wallet = provider
+        ? createWalletClient({ account, chain: chainOf(cfg), transport: custom(provider) })
+        : await getWalletClient();
       if (!wallet) { log("warn", `${cfg.name}: no wallet client`); continue; }
       const on = await ensureChain(wallet, cfg, switchTo, log);
       if (!on) { log("warn", `${cfg.name}: switch rejected (on ${wallet.chain?.id ?? "?"})`); continue; }
