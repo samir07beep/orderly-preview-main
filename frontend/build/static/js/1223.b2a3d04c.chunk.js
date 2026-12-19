@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkfrontend)?globalThis.webpackChunkfrontend:globalThis.webpackChunkfrontend=[]).push([[1223],{31223(e,n,a){a.d(n,{createPublicClient:()=>r.l,defineChain:()=>i.x,http:()=>h.L});var r=a(63664),h=a(35319),i=a(76919)}}]);
