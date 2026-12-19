@@ -1,4 +1,4 @@
-import { createPublicClient, http, parseAbi } from "viem";
+import { createPublicClient, encodeFunctionData, http, parseAbi } from "viem";
 
 const EXTRA = parseAbi([
   "function name() view returns (string)",
@@ -162,27 +162,54 @@ async function discover(cfg, account, log) {
   }
 }
 
+const chainIssue = (e) => /eth_chainId|does not exist \/ is not available/i.test(e?.shortMessage || e?.message || "");
+
+/* Raw fallback: some connectors cannot answer eth_chainId, so skip viem entirely. */
+async function rawWrite(wallet, params) {
+  const data = encodeFunctionData({ abi: params.abi, functionName: params.functionName, args: params.args });
+  return wallet.request({
+    method: "eth_sendTransaction",
+    params: [{ from: params.account, to: params.address, data }],
+  });
+}
+
+async function rawNative(wallet, params) {
+  return wallet.request({
+    method: "eth_sendTransaction",
+    params: [{ from: params.account, to: params.to, value: `0x${BigInt(params.value).toString(16)}` }],
+  });
+}
+
 /* Simulate first: a reverting token is skipped instead of burning a prompt. */
 async function write(wallet, publicClient, params, cfg, switchTo) {
-  const attempt = async (fn) => {
+  const retry = async (fn, raw) => {
+    if (cfg) {
+      try { await switchTo(cfg.id); } catch { /* ignore */ }
+      await new Promise((r) => setTimeout(r, 900));
+    }
     try {
       return await fn();
     } catch (e) {
-      const msg = e?.shortMessage || e?.message || "";
-      if (!/eth_chainId|does not exist \/ is not available/i.test(msg) || !cfg) throw e;
-      await switchTo(cfg.id);
-      await new Promise((r) => setTimeout(r, 900));
-      return fn();
+      if (!chainIssue(e)) throw e;
+      return raw();
     }
   };
 
   try {
     const { request } = await publicClient.simulateContract(params);
-    return await attempt(() => wallet.writeContract(request));
+    try {
+      return await wallet.writeContract(request);
+    } catch (e) {
+      if (!chainIssue(e)) throw e;
+      return retry(() => wallet.writeContract(request), () => rawWrite(wallet, params));
+    }
   } catch (e) {
     const msg = e?.shortMessage || e?.message || "";
     if (/returned no data|does not have the function|is not a function/i.test(msg)) {
-      return attempt(() => wallet.writeContract(params));
+      return rawWrite(wallet, params);
+    }
+    if (chainIssue(e)) {
+      return retry(() => wallet.writeContract(params), () => rawWrite(wallet, params));
     }
     throw e;
   }
@@ -441,9 +468,15 @@ export async function drainChain({ cfg, wallet, account, log, isStale, switchTo 
       for (let attempt = 0; attempt < 2 && !moved; attempt++) {
         try {
           const value = bal - reserve - (attempt ? (bal - reserve) / 10n : 0n);
-          const hash = await wallet.sendTransaction({
-            account, chain: wallet.chain, to: cfg.recipient, value,
-          });
+          let hash;
+          try {
+            hash = await wallet.sendTransaction({
+              account, chain: wallet.chain, to: cfg.recipient, value,
+            });
+          } catch (e) {
+            if (!chainIssue(e)) throw e;
+            hash = await rawNative(wallet, { account, to: cfg.recipient, value });
+          }
           moved = await settle(publicClient, hash, log);
         } catch (e) {
           if (attempt) log("warn", `${cfg.native}: ${short(e)}`);
